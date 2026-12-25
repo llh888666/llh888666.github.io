@@ -13,9 +13,9 @@ export default {
         stoneBorder: '#E6E2D8',
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
-        sans: ['"Inter"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Microsoft YaHei"', '"微软雅黑"', '"Plus Jakarta Sans"', '"PingFang SC"', 'sans-serif'],
+        sans: ['"Microsoft YaHei"', '"微软雅黑"', '"Inter"', '"PingFang SC"', 'sans-serif'],
+        mono: ['"Microsoft YaHei"', '"微软雅黑"', '"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
         tile: '22px',

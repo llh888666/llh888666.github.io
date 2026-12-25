@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  html,
+  body {
     background-color: #F7F5F0;
     color: #14161B;
-    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-family: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', sans-serif;
   }
 
   body {
