@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Play, Pause, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Play, Pause, CheckCircle2, ShieldCheck, ZoomIn } from 'lucide-react';
 import { SITE_CONTENT } from '../content';
 import { sound } from '../sound';
+import { LightboxImage } from './ImageLightbox';
 
-export const YanxuShowcaseTile: React.FC = () => {
+interface ShowcaseTileProps {
+  onOpenLightbox: (img: LightboxImage) => void;
+}
+
+export const YanxuShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox }) => {
   const { projectYanxu } = SITE_CONTENT;
   const [activeIndex, setActiveIndex] = useState(0);
   const activeStage = projectYanxu.stages[activeIndex];
@@ -30,40 +35,64 @@ export const YanxuShowcaseTile: React.FC = () => {
           {projectYanxu.description}
         </p>
 
+        {/* Real project architecture diagram preview (clickable lightbox) */}
+        <button
+          type="button"
+          onClick={() => {
+            sound.play('pop');
+            onOpenLightbox({
+              src: projectYanxu.diagramSrc,
+              alt: projectYanxu.diagramCaption,
+              caption: projectYanxu.diagramCaption,
+              href: projectYanxu.demoUrl,
+              hrefLabel: projectYanxu.demoLabel,
+            });
+          }}
+          className="group relative mt-3.5 block w-full overflow-hidden rounded-inner border border-stoneBorder bg-canvas text-left"
+          title="点击放大查看研序架构图"
+        >
+          <img
+            src={projectYanxu.diagramSrc}
+            alt={projectYanxu.diagramCaption}
+            className="h-[132px] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-obsidian/80 px-2.5 py-1 text-[10.5px] font-medium text-white backdrop-blur-sm transition-colors group-hover:bg-cobalt">
+            <ZoomIn className="h-3 w-3" />
+            放大架构图
+          </span>
+        </button>
+
         {/* Embedded playable interactive UI preview */}
         <div
-          className="mt-4 rounded-inner border border-stoneBorder p-3.5 transition-colors duration-200"
+          className="mt-3 rounded-inner border border-stoneBorder p-3 transition-colors duration-200"
           style={{ backgroundColor: activeStage.softBg }}
         >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              {projectYanxu.stages.map((stage, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={stage.id}
-                    type="button"
-                    onClick={() => handleSelectStage(idx)}
-                    aria-pressed={isSelected}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-medium transition-all active:scale-95 ${
-                      isSelected
-                        ? 'bg-porcelain text-obsidian shadow-sm ring-1 ring-obsidian/10'
-                        : 'text-obsidian/65 hover:bg-porcelain/60 hover:text-obsidian'
-                    }`}
-                  >
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: stage.accent }}
-                    />
-                    {stage.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex items-center gap-1">
+            {projectYanxu.stages.map((stage, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  onClick={() => handleSelectStage(idx)}
+                  aria-pressed={isSelected}
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-medium transition-all active:scale-95 ${
+                    isSelected
+                      ? 'bg-porcelain text-obsidian shadow-sm ring-1 ring-obsidian/10'
+                      : 'text-obsidian/65 hover:bg-porcelain/60 hover:text-obsidian'
+                  }`}
+                >
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: stage.accent }}
+                  />
+                  {stage.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Live specimen card */}
-          <div className="mt-3 rounded-[10px] border border-obsidian/8 bg-porcelain p-3 shadow-sm">
+          <div className="mt-2.5 rounded-[10px] border border-obsidian/8 bg-porcelain p-2.5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] font-medium text-obsidian/60">
                 {activeStage.reqId}
@@ -76,10 +105,10 @@ export const YanxuShowcaseTile: React.FC = () => {
                 {activeStage.statusText}
               </span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-obsidian/80">
+            <p className="mt-1.5 text-xs leading-relaxed text-obsidian/80">
               {activeStage.summary}
             </p>
-            <div className="mt-2.5 flex items-center justify-between border-t border-stoneBorder/80 pt-2 text-[11px]">
+            <div className="mt-2 flex items-center justify-between border-t border-stoneBorder/80 pt-1.5 text-[11px]">
               <span className="text-obsidian/55">{activeStage.metricLabel}</span>
               <span className="font-mono font-semibold text-obsidian">
                 {activeStage.metricValue}
@@ -107,7 +136,7 @@ export const YanxuShowcaseTile: React.FC = () => {
   );
 };
 
-export const InfraShowcaseTile: React.FC = () => {
+export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox }) => {
   const { projectInfra } = SITE_CONTENT;
   const [modeIndex, setModeIndex] = useState(0);
   const [running, setRunning] = useState(false);
@@ -130,7 +159,7 @@ export const InfraShowcaseTile: React.FC = () => {
   }, [running]);
 
   const progress = (16 - secondsLeft) / 16;
-  const radius = 20;
+  const radius = 19;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress);
 
@@ -164,28 +193,54 @@ export const InfraShowcaseTile: React.FC = () => {
           {projectInfra.description}
         </p>
 
+        {/* Matching real architecture diagram preview (updates live with selected mode!) */}
+        <button
+          type="button"
+          onClick={() => {
+            sound.play('pop');
+            onOpenLightbox({
+              src: activeMode.image,
+              alt: activeMode.imageCaption,
+              caption: activeMode.imageCaption,
+              href: activeMode.demoUrl,
+              hrefLabel: activeMode.demoLabel,
+            });
+          }}
+          className="group relative mt-3.5 block w-full overflow-hidden rounded-inner border border-stoneBorder bg-canvas text-left"
+          title="点击放大查看架构图"
+        >
+          <img
+            src={activeMode.image}
+            alt={activeMode.imageCaption}
+            className="h-[132px] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-obsidian/80 px-2.5 py-1 text-[10.5px] font-medium text-white backdrop-blur-sm transition-colors group-hover:bg-tangerine">
+            <ZoomIn className="h-3 w-3" />
+            放大架构图
+          </span>
+        </button>
+
         {/* Embedded interactive playable ring & routing simulator */}
-        <div className="mt-4 rounded-inner border border-stoneBorder bg-canvas/85 p-3.5">
-          <div className="flex items-center gap-3">
-            {/* Clickable start/pause ring */}
+        <div className="mt-3 rounded-inner border border-stoneBorder bg-canvas/85 p-3">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={handleToggleRun}
               aria-label={running ? '暂停边缘同步倒计时' : '启动边缘同步倒计时'}
-              className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-porcelain shadow-sm ring-1 ring-stoneBorder transition-transform active:scale-95"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-porcelain shadow-sm ring-1 ring-stoneBorder transition-transform active:scale-95"
             >
-              <svg className="h-12 w-12 -rotate-90" viewBox="0 0 48 48">
+              <svg className="h-11 w-11 -rotate-90" viewBox="0 0 46 46">
                 <circle
-                  cx="24"
-                  cy="24"
+                  cx="23"
+                  cy="23"
                   r={radius}
                   fill="none"
                   stroke="#E6E2D8"
                   strokeWidth="3.2"
                 />
                 <circle
-                  cx="24"
-                  cy="24"
+                  cx="23"
+                  cy="23"
                   r={radius}
                   fill="none"
                   stroke={activeMode.accent}
@@ -197,7 +252,7 @@ export const InfraShowcaseTile: React.FC = () => {
                 />
               </svg>
               <span className="absolute flex items-center justify-center text-obsidian">
-                {running ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+                {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="ml-0.5 h-3.5 w-3.5" />}
               </span>
             </button>
 
@@ -213,7 +268,7 @@ export const InfraShowcaseTile: React.FC = () => {
                   {activeMode.statusCode}
                 </span>
               </div>
-              <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-obsidian/60">
+              <div className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-obsidian/60">
                 <ShieldCheck className="h-3.5 w-3.5 text-emeraldLive" />
                 <span>
                   {running ? `边缘生效倒计时 ${secondsLeft}s` : `实测指标 ${activeMode.latency}`}
@@ -222,12 +277,11 @@ export const InfraShowcaseTile: React.FC = () => {
             </div>
           </div>
 
-          <p className="mt-2.5 text-xs leading-relaxed text-obsidian/75">
+          <p className="mt-2 text-xs leading-relaxed text-obsidian/75">
             {activeMode.note}
           </p>
 
-          {/* Mode pills */}
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
             {projectInfra.modes.map((m, idx) => {
               const active = idx === modeIndex;
               return (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Send, Copy, Check, Calendar } from 'lucide-react';
+import { X, Send, Copy, Check, Calendar, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONTENT } from '../content';
 import { sound } from '../sound';
 
@@ -55,7 +55,17 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
     const subject = encodeURIComponent(`[预约交流] ${topic} — ${name || '访客'}`);
     const body = encodeURIComponent(buildSummary());
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    onNotify('已唤起邮件客户端，也可点击复制预约摘要');
+    onNotify('已唤起邮件客户端，也可直接复制预约摘要发微信');
+  };
+
+  const handleCopyDirect = async (label: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      sound.play('success');
+      onNotify(`已复制${label}：${value}`);
+    } catch {
+      onNotify(`${label}：${value}`);
+    }
   };
 
   const handleCopySummary = async () => {
@@ -66,7 +76,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
       onNotify(bookingDrawer.copiedSummaryToast);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      onNotify(`复制失败，请直接发邮件至 ${profile.email}`);
+      onNotify(`复制失败，可直接加微信 ${profile.wechat} 或致电 ${profile.phone}`);
     }
   };
 
@@ -77,7 +87,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
       }`}
       aria-hidden={!open}
     >
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-obsidian/40 backdrop-blur-[2px]"
         onClick={() => {
@@ -86,7 +95,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
         }}
       />
 
-      {/* Slide-over panel */}
       <aside
         role="dialog"
         aria-modal="true"
@@ -107,6 +115,25 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             <p className="mt-1 text-xs leading-relaxed text-obsidian/65">
               {bookingDrawer.subtitle}
             </p>
+            {/* Direct WeChat & Phone chips */}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopyDirect('微信号', profile.wechat)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-emeraldLive/30 bg-emeraldLive/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#047857] hover:bg-emeraldLive hover:text-white"
+              >
+                <MessageCircle className="h-3 w-3" />
+                微信 {profile.wechat}
+              </button>
+              <a
+                href={`tel:${profile.phone}`}
+                onClick={() => sound.play('click')}
+                className="inline-flex items-center gap-1.5 rounded-full border border-stoneBorder bg-canvas px-2.5 py-1 font-mono text-[11px] font-medium text-obsidian hover:border-cobalt hover:text-cobalt"
+              >
+                <Phone className="h-3 w-3" />
+                {profile.phone}
+              </a>
+            </div>
           </div>
 
           <button
@@ -124,7 +151,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
 
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between overflow-y-auto px-6 py-5">
           <div className="space-y-4">
-            {/* Topic pills */}
             <div>
               <label className="block text-xs font-semibold text-obsidian">
                 {bookingDrawer.topicLabel}
@@ -153,7 +179,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               </div>
             </div>
 
-            {/* Name */}
             <div>
               <label htmlFor="booking-name" className="block text-xs font-semibold text-obsidian">
                 {bookingDrawer.nameLabel}
@@ -168,7 +193,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               />
             </div>
 
-            {/* Contact */}
             <div>
               <label htmlFor="booking-contact" className="block text-xs font-semibold text-obsidian">
                 {bookingDrawer.contactLabel}
@@ -183,7 +207,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               />
             </div>
 
-            {/* Slot selector */}
             <div>
               <span className="block text-xs font-semibold text-obsidian">
                 {bookingDrawer.slotLabel}
@@ -217,7 +240,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               </div>
             </div>
 
-            {/* Note */}
             <div>
               <label htmlFor="booking-note" className="block text-xs font-semibold text-obsidian">
                 {bookingDrawer.noteLabel}

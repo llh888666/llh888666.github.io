@@ -18,6 +18,10 @@ export interface DispatchMode {
   latency: string;
   note: string;
   accent: string;
+  image: string;
+  imageCaption: string;
+  demoUrl: string;
+  demoLabel: string;
 }
 
 export interface CareerEntry {
@@ -37,7 +41,8 @@ export interface PortalLink {
   id: string;
   label: string;
   sublabel: string;
-  href: string;
+  href?: string;
+  copyValue?: string;
   external: boolean;
 }
 
@@ -54,6 +59,8 @@ export const SITE_CONTENT = {
     handle: '@llh888666',
     statusPill: '开放 AI 产品与技术交流',
     email: '13302583629@163.com',
+    phone: '13302583629',
+    wechat: 'xh40466',
     homepage: 'https://llh888666.github.io/',
     portfolioUrl: 'https://llh888666.github.io/product-lab/#projects',
     githubUrl: 'https://github.com/llh888666',
@@ -63,6 +70,11 @@ export const SITE_CONTENT = {
     tzLabel: 'CST',
     coordinates: '39.90° N · 116.40° E',
     studioVibe: '中国移动集团 CDN · 卓望 AI 产品线',
+    photos: {
+      portrait: './images/profile.png',
+      lifestyle: './images/sky.webp',
+      lifestyleCaption: '李立宏 · 阿勒泰',
+    },
     bioLines: [
       '专注智能运维智能体、研发效能与算力治理，现负责中国移动集团 CDN 方向 AI 产品。',
       '从一线排障与交付环节切入，划清智能体执行与人工确认边界；遇到需要快速验证的想法，自己写规格、搭原型并完成联调。',
@@ -77,7 +89,7 @@ export const SITE_CONTENT = {
     soundMuted: '音效：静音',
     printLabel: '打印简介 PDF',
     vcardLabel: '保存 vCard (.vcf)',
-    vcardToast: '已生成并下载李立宏电子名片 (.vcf)',
+    vcardToast: '已下载李立宏电子名片 (.vcf)，含电话、微信与邮箱',
   },
 
   mapTile: {
@@ -95,6 +107,8 @@ export const SITE_CONTENT = {
       '用需求 ID 串起交付批次、测试记录与归档原件，按条目核查缺项与扣减风险。已审批次核查扣减率较历史水平下降约 5 个百分点。',
     demoLabel: '进入工作台',
     demoUrl: 'https://llh888666.github.io/product-lab/yanxu/',
+    diagramSrc: './images/yanxu.png',
+    diagramCaption: '研序 AI 研发效能与智能体协作平台架构图',
     stages: [
       {
         id: 'audit',
@@ -150,6 +164,10 @@ export const SITE_CONTENT = {
         latency: '42 ms',
         note: '可复用问答在边缘命中，实时工单强制回源。',
         accent: '#2563EB',
+        image: './images/diagram66.jpg',
+        imageCaption: 'AI Token 平台 · 混合模型服务架构',
+        demoUrl: 'https://llh888666.github.io/product-lab/aidn/',
+        demoLabel: '进入 AIDN 控制台',
       },
       {
         id: 'aidn-gpu',
@@ -159,6 +177,10 @@ export const SITE_CONTENT = {
         latency: '185 ms',
         note: '先校验数据出域边界，再按时延与成本路由模型。',
         accent: '#10B981',
+        image: './images/diagram65.jpg',
+        imageCaption: 'CDN 研发与智能运维全景架构',
+        demoUrl: 'https://llh888666.github.io/product-lab/aidn/',
+        demoLabel: '进入 AIDN 控制台',
       },
       {
         id: 'iptv-route',
@@ -168,6 +190,10 @@ export const SITE_CONTENT = {
         latency: '16 s 生效',
         note: '同厂商优先、跨厂商互备，两域副本 7 份减至 4 份。',
         accent: '#F97316',
+        image: './images/diagram67.png',
+        imageCaption: '新疆移动 IPTV 一期统一内容存储调度架构',
+        demoUrl: 'https://llh888666.github.io/product-lab/iptv/',
+        demoLabel: '进入 IPTV 调度平台',
       },
     ] as DispatchMode[],
   },
@@ -224,7 +250,7 @@ export const SITE_CONTENT = {
 
   connectTile: {
     title: '开启对话与项目演示',
-    subtitle: '所有线上项目入口均保留原链接，演示时可直接打开；也欢迎约定交流具体业务场景。',
+    subtitle: '点击可一键复制微信或拨打电话；所有线上项目演示均保留原链接，可直接打开。',
     quickDemosTitle: '在线项目直达',
     quickDemos: [
       { label: '全部项目与架构', href: 'https://llh888666.github.io/product-lab/#projects' },
@@ -233,6 +259,20 @@ export const SITE_CONTENT = {
       { label: 'IPTV 调度', href: 'https://llh888666.github.io/product-lab/iptv/' },
     ] as DemoShortcut[],
     portals: [
+      {
+        id: 'wechat',
+        label: '微信联系',
+        sublabel: 'xh40466（点击复制）',
+        copyValue: 'xh40466',
+        external: false,
+      },
+      {
+        id: 'phone',
+        label: '电话直拨',
+        sublabel: '13302583629',
+        href: 'tel:13302583629',
+        external: false,
+      },
       {
         id: 'portfolio',
         label: 'Product Lab',
@@ -247,20 +287,6 @@ export const SITE_CONTENT = {
         href: 'https://github.com/llh888666',
         external: true,
       },
-      {
-        id: 'xhs',
-        label: '小红书工作台',
-        sublabel: '开源前端与技能包',
-        href: 'https://github.com/llh888666/xhs-workbench',
-        external: true,
-      },
-      {
-        id: 'email',
-        label: '直接发邮件',
-        sublabel: '13302583629@163.com',
-        href: 'mailto:13302583629@163.com',
-        external: false,
-      },
     ] as PortalLink[],
     topicsTitle: '选一个议题发起预约',
     topics: ['AIOps 与智能体落地', '研发效能与研序实践', '算力治理与 AI 网关'],
@@ -268,7 +294,7 @@ export const SITE_CONTENT = {
 
   bookingDrawer: {
     title: '预约 20 分钟交流',
-    subtitle: '告诉我你的业务场景、痛点或想验证的想法，我会通过邮件确认时间。',
+    subtitle: '也可直接加微信 xh40466 或致电 13302583629，说明业务场景或想看的演示模块。',
     topicLabel: '交流议题',
     nameLabel: '你的称呼',
     namePlaceholder: '例如：张明 / 某某团队',

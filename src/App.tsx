@@ -9,6 +9,8 @@ import {
   Check,
   ArrowUpRight,
   CheckCircle2,
+  MessageCircle,
+  Phone,
 } from 'lucide-react';
 import { SITE_CONTENT } from './content';
 import { sound } from './sound';
@@ -21,15 +23,17 @@ import { SkillsPlaygroundTile } from './components/SkillsPlaygroundTile';
 import { ConnectTile } from './components/ConnectTile';
 import { BookingDrawer } from './components/BookingDrawer';
 import { PrintResume } from './components/PrintResume';
+import { ImageLightbox, LightboxImage } from './components/ImageLightbox';
 
 export default function App() {
   const { profile, topBar, connectTile, credit } = SITE_CONTENT;
 
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTopic, setDrawerTopic] = useState<string>(connectTile.topics[0]);
   const [toast, setToast] = useState<string | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -55,15 +59,15 @@ export default function App() {
     showToast(topBar.vcardToast);
   };
 
-  const handleCopyEmail = async () => {
+  const handleCopyField = async (key: string, label: string, value: string) => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      await navigator.clipboard.writeText(value);
       sound.play('success');
-      setCopiedEmail(true);
-      showToast(`已复制邮箱 ${profile.email}`);
-      window.setTimeout(() => setCopiedEmail(false), 1800);
+      setCopiedKey(key);
+      showToast(`已复制${label}：${value}`);
+      window.setTimeout(() => setCopiedKey((curr) => (curr === key ? null : curr)), 1800);
     } catch {
-      showToast(`请手动复制：${profile.email}`);
+      showToast(`请手动复制${label}：${value}`);
     }
   };
 
@@ -80,7 +84,6 @@ export default function App() {
         {/* Strictly aligned 56px top utility bar */}
         <header className="sticky top-0 z-30 border-b border-stoneBorder/85 bg-canvas/90 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6">
-            {/* Left: handle + live status pill */}
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="font-mono text-sm font-medium tracking-tight text-obsidian">
                 {profile.handle}
@@ -94,7 +97,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* Right: sound toggle + print PDF + save vCard */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
@@ -142,11 +144,11 @@ export default function App() {
           <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
             {/* Row 1 Left (7 cols): Portrait & Hero Bio Tile */}
             <section
-              className="bento-tile flex flex-col justify-between p-5 sm:p-7 lg:col-span-7"
+              className="bento-tile flex flex-col justify-between p-5 sm:p-6 lg:col-span-7"
               aria-label="个人肖像与简介"
             >
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                <EditorialPortrait />
+                <EditorialPortrait onOpenLightbox={setLightboxImage} />
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -158,11 +160,11 @@ export default function App() {
                     </span>
                   </div>
 
-                  <p className="mt-1.5 font-display text-[15px] font-bold text-cobalt sm:text-base">
+                  <p className="mt-1 font-display text-[15px] font-bold text-cobalt sm:text-base">
                     {profile.roleTagline}
                   </p>
 
-                  <div className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-obsidian/75">
+                  <div className="mt-2.5 space-y-1.5 text-[13.5px] leading-relaxed text-obsidian/75">
                     {profile.bioLines.map((line) => (
                       <p key={line}>{line}</p>
                     ))}
@@ -170,37 +172,60 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Action buttons + preserved 1-click project demo bar */}
+              {/* Action buttons, direct WeChat / Phone / Email chips, and preserved 1-click demo links */}
               <div className="mt-5 flex flex-col gap-3 border-t border-stoneBorder/75 pt-4">
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       sound.play('pop');
                       handleOpenBooking();
                     }}
-                    className="tactile-btn bg-cobalt px-4 py-2.5 text-[13px] text-white shadow-sm hover:bg-cobalt/90"
+                    className="tactile-btn bg-cobalt px-3.5 py-2 text-[13px] text-white shadow-sm hover:bg-cobalt/90"
                   >
-                    <Calendar className="h-4 w-4" />
+                    <Calendar className="h-3.5 w-3.5" />
                     {profile.primaryCta}
                   </button>
 
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
-                    className="tactile-btn border border-stoneBorder bg-canvas px-4 py-2.5 text-[13px] text-obsidian hover:border-obsidian/40"
+                    onClick={() => handleCopyField('wechat', '微信号', profile.wechat)}
+                    className="tactile-btn border border-emeraldLive/35 bg-emeraldLive/[0.08] px-3 py-2 text-xs text-[#047857] hover:bg-emeraldLive hover:text-white"
                   >
-                    {copiedEmail ? (
-                      <Check className="h-4 w-4 text-emeraldLive" />
+                    {copiedKey === 'wechat' ? (
+                      <Check className="h-3.5 w-3.5" />
                     ) : (
-                      <Copy className="h-4 w-4 text-obsidian/70" />
+                      <MessageCircle className="h-3.5 w-3.5" />
                     )}
-                    {copiedEmail ? profile.copiedEmailCta : profile.copyEmailCta}
+                    <span className="font-mono">微信 {profile.wechat}</span>
                   </button>
 
-                  <span className="hidden font-mono text-xs text-obsidian/50 xl:inline">
-                    {profile.email}
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyField('phone', '电话', profile.phone)}
+                    className="tactile-btn border border-stoneBorder bg-canvas px-3 py-2 text-xs text-obsidian hover:border-obsidian/40"
+                  >
+                    {copiedKey === 'phone' ? (
+                      <Check className="h-3.5 w-3.5 text-emeraldLive" />
+                    ) : (
+                      <Phone className="h-3.5 w-3.5 text-obsidian/70" />
+                    )}
+                    <span className="font-mono">{profile.phone}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyField('email', '邮箱', profile.email)}
+                    className="tactile-btn border border-stoneBorder bg-canvas px-3 py-2 text-xs text-obsidian/80 hover:border-obsidian/40 hover:text-obsidian"
+                    title={profile.email}
+                  >
+                    {copiedKey === 'email' ? (
+                      <Check className="h-3.5 w-3.5 text-emeraldLive" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5 text-obsidian/60" />
+                    )}
+                    <span>{copiedKey === 'email' ? profile.copiedEmailCta : profile.copyEmailCta}</span>
+                  </button>
                 </div>
 
                 {/* Quick live project demo links (all original URLs preserved verbatim) */}
@@ -230,12 +255,12 @@ export default function App() {
               <CityMapTile />
             </div>
 
-            {/* Row 2 (4 + 4 + 4 cols): Two Playable Project Tiles + Career Timeline */}
+            {/* Row 2 (4 + 4 + 4 cols): Two Playable Project Tiles with Diagrams + Career Timeline */}
             <div className="lg:col-span-4">
-              <YanxuShowcaseTile />
+              <YanxuShowcaseTile onOpenLightbox={setLightboxImage} />
             </div>
             <div className="lg:col-span-4">
-              <InfraShowcaseTile />
+              <InfraShowcaseTile onOpenLightbox={setLightboxImage} />
             </div>
             <div className="lg:col-span-4">
               <CareerTile />
@@ -246,7 +271,7 @@ export default function App() {
               <SkillsPlaygroundTile />
             </div>
             <div className="lg:col-span-6">
-              <ConnectTile onOpenBooking={handleOpenBooking} />
+              <ConnectTile onOpenBooking={handleOpenBooking} onNotify={showToast} />
             </div>
           </div>
         </main>
@@ -254,7 +279,7 @@ export default function App() {
         {/* Clean footer outside all Bento tiles */}
         <footer className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 px-4 pb-8 pt-2 text-xs text-obsidian/50 sm:px-6">
           <span className="font-mono">
-            © 2026 {profile.name} · {profile.handle}
+            © 2026 {profile.name} · {profile.handle} · 微信 {profile.wechat}
           </span>
           {credit.enabled && (
             <a
@@ -291,6 +316,9 @@ export default function App() {
           onClose={() => setDrawerOpen(false)}
           onNotify={showToast}
         />
+
+        {/* Full-screen Diagram & Photo Lightbox */}
+        <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
       </div>
 
       {/* Black & white A4 printable mini resume */}

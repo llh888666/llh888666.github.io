@@ -14,7 +14,8 @@ export const PrintResume: React.FC = () => {
             <p className="mt-1 text-sm font-semibold">{profile.roleTagline}</p>
           </div>
           <div className="text-right font-mono text-[11px] leading-relaxed">
-            <div>{profile.email}</div>
+            <div>电话：{profile.phone} · 微信：{profile.wechat}</div>
+            <div>邮箱：{profile.email}</div>
             <div>{profile.githubUrl}</div>
             <div>{profile.portfolioUrl}</div>
           </div>

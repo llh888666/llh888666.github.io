@@ -9,11 +9,13 @@ export function downloadVCard(): void {
     `N:李;立宏;;;`,
     `TITLE:${profile.roleTagline}`,
     'ORG:卓望信息技术（北京）有限公司',
+    `TEL;TYPE=CELL,VOICE:+86${profile.phone}`,
     `EMAIL;TYPE=INTERNET,WORK:${profile.email}`,
+    `X-WECHAT:${profile.wechat}`,
     `URL:${profile.homepage}`,
     `URL;TYPE=PORTFOLIO:${profile.portfolioUrl}`,
     `X-SOCIALPROFILE;TYPE=github:${profile.githubUrl}`,
-    `NOTE:专注智能运维智能体、AI 研发效能与算力治理。全部项目演示：${profile.portfolioUrl}`,
+    `NOTE:微信：${profile.wechat} | 电话：${profile.phone} | 专注智能运维智能体、AI 研发效能与算力治理。全部项目演示：${profile.portfolioUrl}`,
     'END:VCARD',
   ];
 
