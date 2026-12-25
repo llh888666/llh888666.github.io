@@ -1,0 +1,300 @@
+import { useCallback, useState } from 'react';
+import {
+  Volume2,
+  VolumeX,
+  Printer,
+  Download,
+  Calendar,
+  Copy,
+  Check,
+  ArrowUpRight,
+  CheckCircle2,
+} from 'lucide-react';
+import { SITE_CONTENT } from './content';
+import { sound } from './sound';
+import { downloadVCard } from './vcard';
+import { EditorialPortrait } from './components/EditorialPortrait';
+import { CityMapTile } from './components/CityMapTile';
+import { YanxuShowcaseTile, InfraShowcaseTile } from './components/ProjectTiles';
+import { CareerTile } from './components/CareerTile';
+import { SkillsPlaygroundTile } from './components/SkillsPlaygroundTile';
+import { ConnectTile } from './components/ConnectTile';
+import { BookingDrawer } from './components/BookingDrawer';
+import { PrintResume } from './components/PrintResume';
+
+export default function App() {
+  const { profile, topBar, connectTile, credit } = SITE_CONTENT;
+
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTopic, setDrawerTopic] = useState<string>(connectTile.topics[0]);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    window.setTimeout(() => {
+      setToast((curr) => (curr === message ? null : curr));
+    }, 2800);
+  }, []);
+
+  const handleToggleSound = () => {
+    const next = !soundEnabled;
+    sound.setEnabled(next);
+    setSoundEnabled(next);
+  };
+
+  const handlePrint = () => {
+    sound.play('click');
+    window.print();
+  };
+
+  const handleDownloadVCard = () => {
+    downloadVCard();
+    sound.play('success');
+    showToast(topBar.vcardToast);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      sound.play('success');
+      setCopiedEmail(true);
+      showToast(`已复制邮箱 ${profile.email}`);
+      window.setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      showToast(`请手动复制：${profile.email}`);
+    }
+  };
+
+  const handleOpenBooking = (presetTopic?: string) => {
+    if (presetTopic) {
+      setDrawerTopic(presetTopic);
+    }
+    setDrawerOpen(true);
+  };
+
+  return (
+    <>
+      <div className="screen-only min-h-screen bg-canvas text-obsidian">
+        {/* Strictly aligned 56px top utility bar */}
+        <header className="sticky top-0 z-30 border-b border-stoneBorder/85 bg-canvas/90 backdrop-blur-md">
+          <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6">
+            {/* Left: handle + live status pill */}
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="font-mono text-sm font-medium tracking-tight text-obsidian">
+                {profile.handle}
+              </span>
+              <span className="hidden items-center gap-1.5 rounded-full border border-emeraldLive/30 bg-emeraldLive/10 px-2.5 py-1 text-[11px] font-medium text-[#047857] sm:inline-flex">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-emeraldLive/70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emeraldLive" />
+                </span>
+                {profile.statusPill}
+              </span>
+            </div>
+
+            {/* Right: sound toggle + print PDF + save vCard */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={handleToggleSound}
+                aria-pressed={soundEnabled}
+                className={`tactile-btn border px-2.5 py-1.5 text-xs ${
+                  soundEnabled
+                    ? 'border-obsidian bg-obsidian text-white'
+                    : 'border-stoneBorder bg-porcelain text-obsidian/75 hover:border-obsidian/40 hover:text-obsidian'
+                }`}
+              >
+                {soundEnabled ? (
+                  <Volume2 className="h-3.5 w-3.5 text-emeraldLive" />
+                ) : (
+                  <VolumeX className="h-3.5 w-3.5" />
+                )}
+                <span className="hidden md:inline">
+                  {soundEnabled ? topBar.soundReady : topBar.soundMuted}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePrint}
+                className="tactile-btn border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-obsidian/40 sm:px-3"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{topBar.printLabel}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadVCard}
+                className="tactile-btn bg-cobalt px-3 py-1.5 text-xs text-white shadow-sm hover:bg-cobalt/90 sm:px-3.5"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{topBar.vcardLabel}</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Main 12-column symmetrical Tactile Bento Grid */}
+        <main className="mx-auto max-w-[1120px] px-4 py-6 sm:px-6 sm:py-8">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
+            {/* Row 1 Left (7 cols): Portrait & Hero Bio Tile */}
+            <section
+              className="bento-tile flex flex-col justify-between p-5 sm:p-7 lg:col-span-7"
+              aria-label="个人肖像与简介"
+            >
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <EditorialPortrait />
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-obsidian sm:text-[34px]">
+                      {profile.name}
+                    </h1>
+                    <span className="rounded-full border border-stoneBorder bg-canvas px-2.5 py-0.5 font-mono text-[11px] font-medium text-obsidian/65">
+                      {profile.englishName}
+                    </span>
+                  </div>
+
+                  <p className="mt-1.5 font-display text-[15px] font-bold text-cobalt sm:text-base">
+                    {profile.roleTagline}
+                  </p>
+
+                  <div className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-obsidian/75">
+                    {profile.bioLines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action buttons + preserved 1-click project demo bar */}
+              <div className="mt-5 flex flex-col gap-3 border-t border-stoneBorder/75 pt-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.play('pop');
+                      handleOpenBooking();
+                    }}
+                    className="tactile-btn bg-cobalt px-4 py-2.5 text-[13px] text-white shadow-sm hover:bg-cobalt/90"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    {profile.primaryCta}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="tactile-btn border border-stoneBorder bg-canvas px-4 py-2.5 text-[13px] text-obsidian hover:border-obsidian/40"
+                  >
+                    {copiedEmail ? (
+                      <Check className="h-4 w-4 text-emeraldLive" />
+                    ) : (
+                      <Copy className="h-4 w-4 text-obsidian/70" />
+                    )}
+                    {copiedEmail ? profile.copiedEmailCta : profile.copyEmailCta}
+                  </button>
+
+                  <span className="hidden font-mono text-xs text-obsidian/50 xl:inline">
+                    {profile.email}
+                  </span>
+                </div>
+
+                {/* Quick live project demo links (all original URLs preserved verbatim) */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 font-mono text-[11px] font-medium text-obsidian/50">
+                    {connectTile.quickDemosTitle}:
+                  </span>
+                  {connectTile.quickDemos.map((demo) => (
+                    <a
+                      key={demo.label}
+                      href={demo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => sound.play('click')}
+                      className="inline-flex items-center gap-0.5 rounded-full border border-stoneBorder bg-canvas/80 px-2.5 py-1 text-[11.5px] font-medium text-obsidian/80 transition-colors hover:border-cobalt hover:bg-cobalt/[0.06] hover:text-cobalt"
+                    >
+                      {demo.label}
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Row 1 Right (5 cols): Dark Stylized City Map & Live Clock Tile */}
+            <div className="lg:col-span-5">
+              <CityMapTile />
+            </div>
+
+            {/* Row 2 (4 + 4 + 4 cols): Two Playable Project Tiles + Career Timeline */}
+            <div className="lg:col-span-4">
+              <YanxuShowcaseTile />
+            </div>
+            <div className="lg:col-span-4">
+              <InfraShowcaseTile />
+            </div>
+            <div className="lg:col-span-4">
+              <CareerTile />
+            </div>
+
+            {/* Row 3 (6 + 6 cols): Draggable Skills Playground + Connect & Demo Hub */}
+            <div className="lg:col-span-6">
+              <SkillsPlaygroundTile />
+            </div>
+            <div className="lg:col-span-6">
+              <ConnectTile onOpenBooking={handleOpenBooking} />
+            </div>
+          </div>
+        </main>
+
+        {/* Clean footer outside all Bento tiles */}
+        <footer className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 px-4 pb-8 pt-2 text-xs text-obsidian/50 sm:px-6">
+          <span className="font-mono">
+            © 2026 {profile.name} · {profile.handle}
+          </span>
+          {credit.enabled && (
+            <a
+              href={credit.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-obsidian"
+            >
+              {credit.label}
+            </a>
+          )}
+        </footer>
+
+        {/* Live Emerald Toast */}
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transition-all duration-200 ${
+            toast ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
+          }`}
+        >
+          {toast && (
+            <div className="inline-flex items-center gap-2 rounded-full border border-emeraldLive/30 bg-obsidian px-4 py-2 text-xs font-medium text-white shadow-lg">
+              <CheckCircle2 className="h-4 w-4 text-emeraldLive" />
+              <span>{toast}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Slide-over Booking Drawer */}
+        <BookingDrawer
+          open={drawerOpen}
+          initialTopic={drawerTopic}
+          onClose={() => setDrawerOpen(false)}
+          onNotify={showToast}
+        />
+      </div>
+
+      {/* Black & white A4 printable mini resume */}
+      <PrintResume />
+    </>
+  );
+}
