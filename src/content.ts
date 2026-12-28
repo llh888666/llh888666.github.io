@@ -92,7 +92,8 @@ export const SITE_CONTENT = {
   topBar: {
     soundReady: '音效：开启',
     soundMuted: '音效：静音',
-    printLabel: '打印简介 PDF',
+    printLabel: '打印简历',
+    pdfLabel: '下载简历 PDF',
     vcardLabel: '保存 vCard (.vcf)',
     vcardToast: '已下载李立宏电子名片 (.vcf)，含电话、微信与邮箱',
   },
@@ -332,7 +333,7 @@ export const SITE_CONTENT = {
     subtitle: '2023 — 2026',
     eduFooter: {
       school: '中国地质大学（武汉）· 信管本科',
-      highlights: 'GPA 88.4/100 · 4 项专利 · NVIDIA NCP · 阿里云 ACP · 雅思 6.5',
+      highlights: 'GPA 88.4/100 · 4 项专利 · NVIDIA NCP · 阿里云 ACE · 雅思 6.5',
     },
     entries: [
       {
@@ -450,7 +451,7 @@ export const SITE_CONTENT = {
       detail: 'GPA 88.4 / 100，获优秀毕业生与优秀论文，拥有 4 项实用新型专利。',
     },
     certifications:
-      'NVIDIA NCP-AI Operations · 阿里云 ACP（通过 ACE 笔试）· 人工智能应用工程师（高级）· 人工智能算法工程师（高级）· 雅思 6.5',
+      'NVIDIA NCP-AI Operations · 阿里云 ACE · 人工智能应用工程师（高级）· 人工智能算法工程师（高级）· 雅思 6.5',
     selectedProjects: [
       {
         name: '研序 · AI 研发效能与工作量治理平台（2026.10 至今 · 独立产品 / FDE 全栈）',

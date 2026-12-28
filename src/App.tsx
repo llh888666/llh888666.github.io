@@ -29,6 +29,8 @@ import { ImageLightbox, LightboxImage } from './components/ImageLightbox';
 
 export default function App() {
   const { profile, topBar, connectTile, credit } = SITE_CONTENT;
+  const isResumePrintView =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('resume') === '1';
 
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -79,6 +81,14 @@ export default function App() {
     }
     setDrawerOpen(true);
   };
+
+  if (isResumePrintView) {
+    return (
+      <div className="min-h-screen bg-white p-0">
+        <PrintResume standalone />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -135,12 +145,24 @@ export default function App() {
               <button
                 type="button"
                 onClick={handlePrint}
-                aria-label="打印简介 PDF"
-                className="tactile-btn min-h-[36px] min-w-[36px] border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-obsidian/40 sm:px-3"
+                aria-label="打印优化后的完整简历"
+                className="tactile-btn min-h-[36px] border border-obsidian/25 bg-porcelain px-2.5 py-1.5 text-xs font-semibold text-obsidian hover:border-cobalt hover:text-cobalt sm:px-3"
               >
-                <Printer className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{topBar.printLabel}</span>
+                <Printer className="h-3.5 w-3.5 text-cobalt" />
+                <span>{topBar.printLabel}</span>
               </button>
+
+              <a
+                href="./resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sound.play('click')}
+                className="tactile-btn hidden min-h-[36px] border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-cobalt hover:text-cobalt md:inline-flex"
+                title="在线预览或下载优化版完整简历 PDF"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>简历 PDF</span>
+              </a>
 
               <button
                 type="button"
@@ -148,7 +170,7 @@ export default function App() {
                 className="tactile-btn min-h-[36px] bg-cobalt px-3 py-1.5 text-xs text-white shadow-sm hover:bg-cobalt/90 sm:px-3.5"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span className="sm:hidden">存名片</span>
+                <span className="sm:hidden">名片</span>
                 <span className="hidden sm:inline">{topBar.vcardLabel}</span>
               </button>
             </div>
