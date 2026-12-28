@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Layers, ShieldAlert, Database, Activity, ZoomIn } from 'lucide-react';
+import { ArrowUpRight, Layers, ShieldAlert, Database, Activity, ZoomIn } from 'lucide-react';
 import { SITE_CONTENT } from '../content';
 import { sound } from '../sound';
 import { LightboxImage } from './ImageLightbox';
@@ -98,9 +98,8 @@ export const PlatformAtlasTile: React.FC<PlatformAtlasTileProps> = ({ onOpenLigh
         })}
       </div>
 
-      {/* Interactive split preview: full uncropped diagram (left) + structured narrative (right) */}
+      {/* Interactive split preview: full uncropped diagram (left) + Positioning/Pain/Value (right) */}
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Left: Full uncropped diagram canvas */}
         <div className="lg:col-span-7">
           <button
             type="button"
@@ -134,7 +133,7 @@ export const PlatformAtlasTile: React.FC<PlatformAtlasTileProps> = ({ onOpenLigh
           </button>
         </div>
 
-        {/* Right: Structured architecture takeaway */}
+        {/* Right: Structured Positioning / Pain / Business Value */}
         <div className="flex flex-col justify-between rounded-inner border border-stoneBorder bg-canvas/60 p-4 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -144,33 +143,33 @@ export const PlatformAtlasTile: React.FC<PlatformAtlasTileProps> = ({ onOpenLigh
               >
                 {current.roleTag}
               </span>
-              <span className="font-mono text-[11px] font-medium text-obsidian/65">
+              <span className="font-mono text-[11px] font-medium text-obsidian/70">
                 {current.stackBadge}
               </span>
             </div>
 
-            <h3 className="mt-2.5 font-display text-[16px] font-bold tracking-tight text-obsidian">
+            <h3 className="mt-2.5 font-display text-[15.5px] font-bold tracking-tight text-obsidian">
               {current.title}
             </h3>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-obsidian/80">
-              {current.positioning}
-            </p>
 
-            <ul className="mt-3.5 space-y-2">
-              {current.highlights.map((pt) => (
-                <li key={pt} className="flex items-start gap-2 text-xs leading-relaxed text-obsidian/80">
-                  <CheckCircle2
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                    style={{ color: current.accent }}
-                  />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
+            <dl className="mt-3 space-y-2.5 text-xs leading-relaxed">
+              <div className="rounded-lg border border-stoneBorder/80 bg-porcelain p-2.5">
+                <dt className="font-bold text-obsidian">产品定位</dt>
+                <dd className="mt-0.5 text-obsidian/80">{current.positioning}</dd>
+              </div>
+              <div className="rounded-lg border border-amber-200/90 bg-amber-50/60 p-2.5">
+                <dt className="font-bold text-[#B45309]">解决痛点</dt>
+                <dd className="mt-0.5 text-obsidian/80">{current.pain}</dd>
+              </div>
+              <div className="rounded-lg border border-emerald-200/90 bg-emerald-50/60 p-2.5">
+                <dt className="font-bold text-[#047857]">核心业务价值</dt>
+                <dd className="mt-0.5 font-medium text-obsidian">{current.value}</dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="mt-4 rounded-lg border border-stoneBorder/90 bg-porcelain px-3 py-2.5 text-xs">
-            <span className="font-semibold text-obsidian">协同边界：</span>
+          <div className="mt-3 rounded-lg border border-stoneBorder/90 bg-porcelain px-3 py-2 text-[11.5px] leading-relaxed">
+            <span className="font-bold text-obsidian">协同分工：</span>
             <span className="text-obsidian/75">{current.synergyNote}</span>
           </div>
         </div>

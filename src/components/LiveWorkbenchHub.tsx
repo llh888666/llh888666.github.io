@@ -38,7 +38,6 @@ export const LiveWorkbenchHub: React.FC = () => {
       className="bento-tile relative overflow-hidden p-5 sm:p-6"
       aria-label="在线交互工作台免密体验入口"
     >
-      {/* Subtle editorial corner accents */}
       <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-cobalt/[0.06] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 left-12 h-44 w-44 rounded-full bg-emeraldLive/[0.07] blur-3xl" />
 
@@ -86,7 +85,6 @@ export const LiveWorkbenchHub: React.FC = () => {
                 onClick={() => sound.play('pop')}
                 className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-stoneBorder ${tint.softBg} p-4 transition-all duration-200 hover:-translate-y-0.5 ${tint.borderHover} hover:bg-porcelain hover:shadow-md`}
               >
-                {/* Top color indicator bar */}
                 <span
                   className="absolute inset-x-0 top-0 h-[3px]"
                   style={{ backgroundColor: item.accent }}
@@ -108,7 +106,28 @@ export const LiveWorkbenchHub: React.FC = () => {
                   <h3 className="mt-3 font-display text-[15.5px] font-bold tracking-tight text-obsidian">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-obsidian/75">{item.summary}</p>
+
+                  {/* Structured Positioning / Pain / Business Value */}
+                  <dl className="mt-2.5 space-y-1.5 text-xs leading-relaxed">
+                    <div className="flex items-start gap-1.5">
+                      <dt className="mt-0.5 shrink-0 rounded bg-porcelain px-1.5 py-0.5 text-[10px] font-bold text-obsidian ring-1 ring-stoneBorder">
+                        定位
+                      </dt>
+                      <dd className="text-obsidian/80">{item.positioning}</dd>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <dt className="mt-0.5 shrink-0 rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-[#B45309] ring-1 ring-amber-200">
+                        痛点
+                      </dt>
+                      <dd className="text-obsidian/75">{item.pain}</dd>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <dt className="mt-0.5 shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-[#047857] ring-1 ring-emerald-200">
+                        价值
+                      </dt>
+                      <dd className="font-medium text-obsidian">{item.value}</dd>
+                    </div>
+                  </dl>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (

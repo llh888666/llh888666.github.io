@@ -31,9 +31,21 @@ export const YanxuShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
           </span>
         </div>
 
-        <p className="mt-2 text-[13px] leading-relaxed text-obsidian/75">
-          {projectYanxu.description}
-        </p>
+        {/* Crisp Positioning / Pain / Value summary */}
+        <dl className="mt-2.5 space-y-1 text-xs leading-relaxed">
+          <div>
+            <dt className="inline font-bold text-obsidian">定位：</dt>
+            <dd className="inline text-obsidian/75">{projectYanxu.positioning}</dd>
+          </div>
+          <div>
+            <dt className="inline font-bold text-[#B45309]">痛点：</dt>
+            <dd className="inline text-obsidian/75">{projectYanxu.pain}</dd>
+          </div>
+          <div>
+            <dt className="inline font-bold text-[#047857]">价值：</dt>
+            <dd className="inline font-medium text-obsidian">{projectYanxu.value}</dd>
+          </div>
+        </dl>
 
         {/* Full uncropped architecture diagram preview (clickable lightbox) */}
         <button
@@ -59,7 +71,7 @@ export const YanxuShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
             />
           </div>
           <div className="flex items-center justify-between gap-2 border-t border-stoneBorder/80 bg-porcelain px-2.5 py-1.5 text-[11px]">
-            <span className="truncate font-medium text-obsidian/75">Pi Agent Release 39 架构</span>
+            <span className="truncate font-medium text-obsidian/75">Pi Agent 三卡片工作台架构</span>
             <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-cobalt">
               <ZoomIn className="h-3 w-3" />
               放大查看
@@ -196,9 +208,21 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
           </span>
         </div>
 
-        <p className="mt-2 text-[13px] leading-relaxed text-obsidian/75">
-          {projectInfra.description}
-        </p>
+        {/* Crisp Positioning / Pain / Value summary */}
+        <dl className="mt-2.5 space-y-1 text-xs leading-relaxed">
+          <div>
+            <dt className="inline font-bold text-obsidian">定位：</dt>
+            <dd className="inline text-obsidian/75">{projectInfra.positioning}</dd>
+          </div>
+          <div>
+            <dt className="inline font-bold text-[#B45309]">痛点：</dt>
+            <dd className="inline text-obsidian/75">{projectInfra.pain}</dd>
+          </div>
+          <div>
+            <dt className="inline font-bold text-[#047857]">价值：</dt>
+            <dd className="inline font-medium text-obsidian">{projectInfra.value}</dd>
+          </div>
+        </dl>
 
         {/* Full uncropped architecture diagram preview (updates live with selected mode) */}
         <button
