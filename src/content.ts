@@ -223,7 +223,7 @@ export const SITE_CONTENT = {
       },
       {
         period: '2024.07 — 2026.04',
-        company: '联通（广东）产互',
+        company: '联通（广东）产业互联网有限公司',
         role: 'AI 解决方案架构师',
         summary: '支撑智慧港口、政务云与 HCDN 家庭终端边缘分发试点，主导编制 3 项省级团标。',
       },
