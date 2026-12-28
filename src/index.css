@@ -4,10 +4,23 @@
 
 @layer base {
   html,
+  body,
+  *,
+  *::before,
+  *::after,
+  button,
+  input,
+  select,
+  textarea,
+  code,
+  pre {
+    font-family: 'Microsoft YaHei', '微软雅黑', sans-serif !important;
+  }
+
+  html,
   body {
     background-color: #F7F5F0;
     color: #14161B;
-    font-family: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', sans-serif;
   }
 
   body {

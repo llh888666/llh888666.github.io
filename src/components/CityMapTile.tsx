@@ -112,7 +112,7 @@ export const CityMapTile: React.FC = () => {
             y="100"
             fill="#64748B"
             fontSize="8.5"
-            fontFamily="JetBrains Mono, monospace"
+            fontFamily="Microsoft YaHei, sans-serif"
             opacity="0.7"
           >
             NORTH-RING · CN
