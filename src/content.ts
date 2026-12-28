@@ -76,7 +76,7 @@ export const SITE_CONTENT = {
       lifestyleCaption: '李立宏 · 阿勒泰',
     },
     bioLines: [
-      '专注企业级 AI 应用从 0 到 1 架构与全栈工程落地，覆盖智能运维智能体、AI 研发效能与算力网关治理。',
+      '专注企业级 AI 应用从 0 到 1 架构与全栈工程落地，统筹中国移动集团 CDN「一平台三中台」（AIOps + 数据服务 / 评测 / AI 安全审计）与算力网关治理。',
       '兼具 FDE 前线交付与独立全栈能力（FastAPI / asyncio / Pydantic JSON Mode + Vue 3 / SSE + MCP / RAG Rerank / Higress 语义缓存与 TTFT 优化），研序 V2、AIDN、IPTV 三套在线系统均与 GitHub 真实业务仓库同源，可直接跑通完整业务流。',
     ],
     primaryCta: '预约 20 分钟交流',
@@ -97,7 +97,7 @@ export const SITE_CONTENT = {
     zoomCity: '城市',
     zoomDistrict: '街区',
     beaconLabel: '工作坐标',
-    footerNote: '当前专注：智能体评测 · 研序 · 算力网关',
+    footerNote: '当前专注：一平台三中台（数据 · 评测 · 安全审计）· 研序',
   },
 
   projectYanxu: {
@@ -219,7 +219,7 @@ export const SITE_CONTENT = {
         period: '2026.04 — 至今',
         company: '卓望信息技术（北京）',
         role: 'AI 产品经理',
-        summary: '负责中国移动集团 CDN 领域 AI 产品规划与交付，覆盖智能运维、研序与 AIDN。',
+        summary: '负责中国移动集团 CDN「一平台三中台」AI 架构规划与落地，覆盖 AIOps、数据服务/评测/安全审计三中台、研序与 AIDN。',
       },
       {
         period: '2024.07 — 2026.04',
