@@ -103,31 +103,16 @@ export const LiveWorkbenchHub: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-[15.5px] font-bold tracking-tight text-obsidian">
+                  <h3 className="mt-3 font-display text-[16px] font-bold tracking-tight text-obsidian">
                     {item.title}
                   </h3>
 
-                  {/* Structured Positioning / Pain / Business Value */}
-                  <dl className="mt-2.5 space-y-1.5 text-xs leading-relaxed">
-                    <div className="flex items-start gap-1.5">
-                      <dt className="mt-0.5 shrink-0 rounded bg-porcelain px-1.5 py-0.5 text-[10px] font-bold text-obsidian ring-1 ring-stoneBorder">
-                        定位
-                      </dt>
-                      <dd className="text-obsidian/80">{item.positioning}</dd>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <dt className="mt-0.5 shrink-0 rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-[#B45309] ring-1 ring-amber-200">
-                        痛点
-                      </dt>
-                      <dd className="text-obsidian/75">{item.pain}</dd>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <dt className="mt-0.5 shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-[#047857] ring-1 ring-emerald-200">
-                        价值
-                      </dt>
-                      <dd className="font-medium text-obsidian">{item.value}</dd>
-                    </div>
-                  </dl>
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-obsidian/80">
+                    {item.positioning}
+                  </p>
+                  <p className="mt-1.5 text-[12.5px] font-semibold leading-relaxed text-[#047857]">
+                    {item.value}
+                  </p>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
@@ -141,13 +126,16 @@ export const LiveWorkbenchHub: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-stoneBorder/85 pt-3">
-                  <span className="text-[11.5px] font-medium text-[#047857]">
-                    免密直达 · 浏览器本地运行
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-obsidian px-3 py-1.5 text-xs font-semibold text-white transition-all group-hover:bg-cobalt">
-                    立即体验
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <div className="mt-4 border-t border-stoneBorder/85 pt-3.5">
+                  <span
+                    className={`flex w-full items-center justify-center gap-1.5 rounded-xl font-bold text-white shadow-sm transition-all ${
+                      item.id === 'yanxu'
+                        ? 'min-h-[46px] bg-[#07685F] px-5 py-3 text-[15px] group-hover:bg-[#06534C]'
+                        : 'min-h-[42px] bg-obsidian px-4 py-2.5 text-[14px] group-hover:bg-cobalt'
+                    }`}
+                  >
+                    {item.ctaLabel}
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </a>

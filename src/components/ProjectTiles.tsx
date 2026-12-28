@@ -135,20 +135,25 @@ export const YanxuShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
         </div>
       </div>
 
-      {/* Preserved live demo link */}
-      <div className="mt-4 flex items-center justify-between border-t border-stoneBorder/75 pt-3">
-        <span className="font-mono text-[11px] font-medium text-obsidian/65">
-          <a className="text-cobalt underline" href="https://llh888666.github.io/product-lab/yanxu/harness/">查看执行轨迹 ↗</a>
-        </span>
+      {/* Preserved live demo link — enlarged flagship Yanxu CTA */}
+      <div className="mt-4 flex flex-col gap-2 border-t border-stoneBorder/75 pt-3.5">
         <a
           href={projectYanxu.demoUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => sound.play('click')}
-          className="tactile-btn bg-obsidian px-3 py-2 text-xs text-white hover:bg-cobalt"
+          className="tactile-btn min-h-[46px] w-full justify-center rounded-xl bg-[#07685F] px-5 py-3 text-[15px] font-bold text-white shadow-sm hover:bg-[#06534C]"
         >
           {projectYanxu.demoLabel}
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <ArrowUpRight className="h-4 w-4" />
+        </a>
+        <a
+          href="https://llh888666.github.io/product-lab/yanxu/harness/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-center font-mono text-xs font-medium text-cobalt hover:underline"
+        >
+          查看 Harness 执行轨迹 ↗
         </a>
       </div>
     </article>
@@ -276,7 +281,7 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
               放大查看
             </span>
           </div>
-        </button><div className="mt-2 text-xs leading-relaxed text-obsidian/75"><strong className="text-cobalt">{designNotes[activeMode.image]?.[0]}</strong><br />{designNotes[activeMode.image]?.[1]}</div>
+        </button>
 
         {/* Embedded interactive playable ring & routing simulator */}
         <div className="mt-3 rounded-inner border border-stoneBorder bg-canvas/85 p-3">
@@ -364,13 +369,13 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
       </div>
 
       {/* Preserved live demo links for BOTH AIDN and IPTV */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stoneBorder/75 pt-3">
+      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-stoneBorder/75 pt-3.5">
         <a
           href={projectInfra.secondaryDemoUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => sound.play('click')}
-          className="tactile-btn border border-stoneBorder bg-canvas px-3 py-2 text-xs text-obsidian hover:border-tangerine hover:text-[#C2410C]"
+          className="tactile-btn min-h-[42px] justify-center rounded-xl border border-stoneBorder bg-canvas px-3 py-2.5 text-[13px] font-semibold text-obsidian hover:border-tangerine hover:text-[#C2410C]"
         >
           {projectInfra.secondaryDemoLabel}
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -380,7 +385,7 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => sound.play('click')}
-          className="tactile-btn bg-obsidian px-3 py-2 text-xs text-white hover:bg-cobalt"
+          className="tactile-btn min-h-[42px] justify-center rounded-xl bg-obsidian px-3 py-2.5 text-[13px] font-semibold text-white hover:bg-cobalt"
         >
           {projectInfra.primaryDemoLabel}
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -388,43 +393,4 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
       </div>
     </article>
   );
-};
-
-const designNotes: Record<string, string[]> = {
-  "./atlas/business-1.png": [
-    "意图识别 · Skill 编排 · 人工接管",
-    "客户说页面还是旧的，先区分缓存刷新和源站排障。地址不全先补充，执行后按任务编号回查。"
-  ],
-  "./atlas/business-2.png": [
-    "RAG · 混合检索 · 引用溯源",
-    "实时数字查询报表接口，排障经验检索授权手册。将统计时段、文档版本和来源随结果返回。"
-  ],
-  "./atlas/business-3.png": [
-    "离线评测 · 轨迹归因 · 版本回归",
-    "固定样本和工具环境，逐步比较工具选择、参数、引用和最终结果，定位首次偏差。"
-  ],
-  "./atlas/business-4.png": [
-    "最小权限 · 敏感数据分级 · 审计",
-    "把身份、资源范围和读写权限落实到每次工具调用。审计保留策略版本和脱敏证据。"
-  ],
-  "./atlas/yanxu-harness.png": [
-    "Pi Agent · Agent Loop · Harness",
-    "用任务范围限定证据，用程序约束工具执行。缺件和冲突转人工，复核后只保存待审草稿。"
-  ],
-  "./atlas/business-6.png": [
-    "模型路由 · 限流降级 · 服务准入",
-    "先按数据边界筛选可用模型，再比较成本和时延。外部服务故障也不能改变原有授权范围。"
-  ],
-  "./atlas/business-7.png": [
-    "确定性路由 · 容灾切换 · 收益测算",
-    "同厂商优先，跨厂商互备。播放链路按规则选路，异常日志可供离线分析。"
-  ],
-  "./atlas/business-8.png": [
-    "策略分流 · 对照实验 · 体验保护",
-    "先筛选空闲终端，再匹配附近片段。用常规节点作对照，同时看带宽分担和播放质量。"
-  ],
-  "./atlas/business-9.png": [
-    "状态管理 · 过载保护 · 自动恢复",
-    "终端繁忙时停止分配新任务，常规节点接手。恢复前观察一段稳定期，降低频繁切换。"
-  ]
 };

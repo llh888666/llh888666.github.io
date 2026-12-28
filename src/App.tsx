@@ -213,13 +213,24 @@ export default function App() {
               {/* Action buttons, direct WeChat / Phone / Email chips, and preserved 1-click demo links */}
               <div className="mt-5 flex flex-col gap-3 border-t border-stoneBorder/75 pt-4">
                 <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href="https://llh888666.github.io/product-lab/yanxu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sound.play('pop')}
+                    className="tactile-btn min-h-[42px] bg-[#07685F] px-5 py-2.5 text-[14.5px] font-bold text-white shadow-md hover:bg-[#06534C]"
+                  >
+                    进入研序工作台
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+
                   <button
                     type="button"
                     onClick={() => {
                       sound.play('pop');
                       handleOpenBooking();
                     }}
-                    className="tactile-btn bg-cobalt px-3.5 py-2 text-[13px] text-white shadow-sm hover:bg-cobalt/90"
+                    className="tactile-btn min-h-[42px] bg-cobalt px-4 py-2.5 text-[13.5px] text-white shadow-sm hover:bg-cobalt/90"
                   >
                     <Calendar className="h-3.5 w-3.5" />
                     {profile.primaryCta}
