@@ -288,8 +288,8 @@ export const SITE_CONTENT = {
       },
       {
         id: 'portfolio',
-        label: 'Product Lab',
-        sublabel: '完整项目与架构图谱',
+        label: '深度作品集',
+        sublabel: '7 大项目复盘与架构图谱',
         href: 'https://llh888666.github.io/product-lab/#projects',
         external: true,
       },

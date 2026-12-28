@@ -18,7 +18,7 @@ interface ConnectTileProps {
 }
 
 export const ConnectTile: React.FC<ConnectTileProps> = ({ onOpenBooking, onNotify }) => {
-  const { connectTile, profile } = SITE_CONTENT;
+  const { connectTile } = SITE_CONTENT;
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const getPortalIcon = (id: string) => {
@@ -153,13 +153,13 @@ export const ConnectTile: React.FC<ConnectTileProps> = ({ onOpenBooking, onNotif
               <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
-              href={profile.portfolioUrl}
+              href="https://llh888666.github.io/product-lab/#portfolio"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sound.play('click')}
               className="inline-flex items-center gap-0.5 font-medium text-cobalt hover:underline"
             >
-              product-lab 原站
+              10 张架构图谱
               <ArrowUpRight className="h-3 w-3" />
             </a>
           </div>

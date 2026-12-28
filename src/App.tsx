@@ -98,6 +98,16 @@ export default function App() {
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <a
+                href="https://llh888666.github.io/product-lab/#portfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sound.play('click')}
+                className="tactile-btn hidden border border-cobalt/30 bg-cobalt/[0.08] px-2.5 py-1.5 text-xs text-cobalt hover:border-cobalt hover:bg-cobalt hover:text-white sm:inline-flex"
+              >
+                作品集与架构图谱
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
               <button
                 type="button"
                 onClick={handleToggleSound}
