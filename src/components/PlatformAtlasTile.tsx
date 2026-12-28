@@ -131,6 +131,10 @@ export const PlatformAtlasTile: React.FC<PlatformAtlasTileProps> = ({ onOpenLigh
               </span>
             </div>
           </button>
+          <div className="mt-2.5 rounded-lg border border-stoneBorder/80 bg-canvas/70 px-3 py-2 text-xs leading-relaxed text-obsidian/80">
+            <span className="font-bold text-cobalt">关键机制：</span>
+            {current.mechanism}
+          </div>
         </div>
 
         {/* Right: Structured Positioning / Pain / Business Value */}
@@ -162,10 +166,15 @@ export const PlatformAtlasTile: React.FC<PlatformAtlasTileProps> = ({ onOpenLigh
                 <dd className="mt-0.5 text-obsidian/80">{current.pain}</dd>
               </div>
               <div className="rounded-lg border border-emerald-200/90 bg-emerald-50/60 p-2.5">
-                <dt className="font-bold text-[#047857]">核心价值</dt>
+                <dt className="font-bold text-[#047857]">核心业务价值</dt>
                 <dd className="mt-0.5 font-medium text-obsidian">{current.value}</dd>
               </div>
             </dl>
+          </div>
+
+          <div className="mt-3 rounded-lg border border-stoneBorder/90 bg-porcelain px-3 py-2 text-[11.5px] leading-relaxed">
+            <span className="font-bold text-obsidian">协同分工：</span>
+            <span className="text-obsidian/75">{current.synergyNote}</span>
           </div>
         </div>
       </div>
