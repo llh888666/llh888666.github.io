@@ -82,6 +82,11 @@ export const SITE_CONTENT = {
     primaryCta: '预约 20 分钟交流',
     copyEmailCta: '复制邮箱',
     copiedEmailCta: '已复制邮箱',
+    heroMetrics: [
+      { value: '10% → 5%', label: '研序送审核减率 · 年化约 250 万' },
+      { value: '3 → 1 人月', label: 'IPTV 跨厂商调度独立交付提效' },
+      { value: '3 套免密系统', label: 'GitHub 同源 · 10 张架构图' },
+    ],
   },
 
   topBar: {
@@ -137,11 +142,89 @@ export const SITE_CONTENT = {
     ],
   },
 
+  platformAtlas: {
+    title: '中国移动集团 CDN ·「一平台、三中台」架构全景',
+    badge: '核心主导架构 · 点击看大图',
+    subtitle: '以 AIOps 智能体平台承接业务执行，三大中台分别解决数据供给、质量评测与安全溯源，避免重复建设。',
+    detailLabel: '全部 7 大项目与详细复盘',
+    detailUrl: 'https://llh888666.github.io/product-lab/#projects',
+    pillars: [
+      {
+        id: 'aiops',
+        shortTitle: 'AIOps 平台',
+        roleTag: '一平台 · 执行',
+        title: 'AIOps Skill Hub · 聚焦场景的 CDN 智能运维平台',
+        stackBadge: 'Skill 编排 · MCP / API',
+        accent: '#2563EB',
+        image: './images/aiops-skill-hub.jpg',
+        imageCaption: 'AIOps 平台 · 聚焦场景的 CDN Skill 智能体全景图',
+        positioning: '将查询、分析、执行与报告四类原子能力沉淀为可复用 Skill，统一支撑客响助理、运维助手与经营分析三大场景。',
+        highlights: [
+          '统一接入群聊、工单与运维看板，识别诉求并编排 Skill 与 MCP 工具自动执行。',
+          '高危配置变更设置人工确认边界，查询与派单全链路回传原会话。',
+          '沉淀标准化运维动作，减少跨系统切屏与重复人工排查。',
+        ],
+        synergyNote: '负责任务运行与业务执行；实时指标与知识来自数据中台，调用经安全风控网关校验，结果回流评测中台。',
+      },
+      {
+        id: 'data',
+        shortTitle: '数据服务中台',
+        roleTag: '数据供给',
+        title: 'CDN 智能体数据服务中台（七层双通道架构）',
+        stackBadge: 'Doris · PostgreSQL / pgvector',
+        accent: '#07685F',
+        image: './images/data-platform-arch.svg',
+        imageCaption: 'CDN 智能体数据服务中台 · 七层双通道总体架构图',
+        positioning: '面向智能体拆分结构化实时指标通道与非结构化 RAG 知识通道，遵循「实时数据查接口、业务知识走检索」。',
+        highlights: [
+          '结构化现网日志经中心双机协同接入 Doris / 数据湖仓，直接提供可信指标 API。',
+          '运维手册与故障案例经解析切片入 PostgreSQL / pgvector 与原文库，实现混合召回与证据引用。',
+          '避免全量现网数据向量化与大模型编造业务指标风险。',
+        ],
+        synergyNote: '保障 AI 有可信数据与知识可用，同时向评测中台提供标准指标与检索证据基线。',
+      },
+      {
+        id: 'eval',
+        shortTitle: '智能体评测中台',
+        roleTag: '质量评测',
+        title: 'CDN 智能体评测中台（Skill / RAG 持续评测）',
+        stackBadge: 'Golden Set · 版本 Diff',
+        accent: '#7C3AED',
+        image: './images/eval-platform-arch.svg',
+        imageCaption: 'CDN 智能体评测中台 · 双轨评测与四角色协同泳道架构图',
+        positioning: '围绕运维 Skill 与知识库 RAG 做上线后持续评测与迭代回归，复用 AIOps 测试环境与审批流，不卡正常发版。',
+        highlights: [
+          '汇聚工单与安全审计脱敏回流，沉淀带标签与版本快照的 Golden Set 评测集。',
+          '结合确定性规则校验、LLM-as-a-Judge 语义评判与运行轨迹分析，定位最早偏差点。',
+          '支持新旧版本 Diff 对比与同批复测，并将知识缺口反哺数据服务中台。',
+        ],
+        synergyNote: '解决「AI 做得好不好」：专注准确率、召回率、任务完成率与迭代防退化。',
+      },
+      {
+        id: 'risk',
+        shortTitle: '安全风控与审计中台',
+        roleTag: '安全溯源',
+        title: '集团 AI 安全风控与全链路审计中台',
+        stackBadge: '统一安全网关 · Trace ID',
+        accent: '#D97706',
+        image: './images/risk-audit-arch.svg',
+        imageCaption: '集团 AI 安全风控与全链路审计中台 · 网关管控与 Trace 溯源架构图',
+        positioning: '聚焦大模型、智能体、知识库与 MCP/Skill 进入生产后的安全治理，实现事前管控、事中监测、事后可追溯。',
+        highlights: [
+          '统一 AI 安全网关执行身份权限校验、输入防注入、敏感数据外发拦截与高危操作审批。',
+          '唯一 Trace ID 串联模型、检索与工具全链路脱敏审计，提供调用链路/时间轴/数据溯源/风险关联四视图回放。',
+          '建立集团 AI 资产台账（模型/智能体/知识库/Skill/MCP），异常时支持一键熔断。',
+        ],
+        synergyNote: '解决「AI 能不能做、是否安全」：与评测中台共享脱敏记录，清晰分工安全合规与输出质量。',
+      },
+    ],
+  },
+
   projectYanxu: {
-    title: '研序 · Pi Agent 研发与工作量平台',
-    badge: 'Release 39 · 扣减率 10% → 5%',
+    title: '研序 · Pi Agent 平台',
+    badge: '扣减率 10% → 5%',
     description:
-      '基于自研 Pi Agent Harness 与双轨 AgentRunner 的 AI 原生应用，贯通六步走原件核查、EMOS/COSMIC 控制台与集团审核反馈进化闭环。',
+      '自研 Pi Agent Harness 与双轨 AgentRunner 的 AI 原生应用，贯通六步走核查、EMOS/COSMIC 控制台与四合一反馈进化。',
     demoLabel: '进入工作台',
     demoUrl: 'https://llh888666.github.io/product-lab/yanxu/',
     diagramSrc: './images/yanxu-arch.svg',
@@ -251,6 +334,10 @@ export const SITE_CONTENT = {
   career: {
     title: '职业履历精选',
     subtitle: '2023 — 2026',
+    eduFooter: {
+      school: '中国地质大学（武汉）· 信管本科',
+      highlights: 'GPA 88.4/100 · 4 项专利 · NVIDIA NCP · 阿里云 ACP · 雅思 6.5',
+    },
     entries: [
       {
         period: '2026.04 — 至今',

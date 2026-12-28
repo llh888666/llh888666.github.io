@@ -94,14 +94,14 @@ export const SkillsPlaygroundTile: React.FC = () => {
             <h2 className="font-display text-[18px] font-bold tracking-tight text-obsidian">
               {skillsTile.title}
             </h2>
-            <p className="mt-0.5 text-xs text-obsidian/60">{skillsTile.hint}</p>
+            <p className="mt-0.5 text-xs text-obsidian/70">{skillsTile.hint}</p>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleShuffle}
-              className="tactile-btn border border-stoneBorder bg-canvas px-2.5 py-1.5 text-xs text-obsidian/80 hover:border-cobalt hover:text-cobalt"
+              className="tactile-btn min-h-[34px] border border-stoneBorder bg-canvas px-3 py-1.5 text-xs text-obsidian/85 hover:border-cobalt hover:text-cobalt"
             >
               <Shuffle className="h-3.5 w-3.5" />
               {skillsTile.shuffleLabel}
@@ -111,14 +111,14 @@ export const SkillsPlaygroundTile: React.FC = () => {
               onClick={handleReset}
               aria-label={skillsTile.resetLabel}
               title={skillsTile.resetLabel}
-              className="tactile-btn border border-stoneBorder bg-canvas p-1.5 text-obsidian/70 hover:border-obsidian hover:text-obsidian"
+              className="tactile-btn min-h-[34px] min-w-[34px] border border-stoneBorder bg-canvas p-1.5 text-obsidian/75 hover:border-obsidian hover:text-obsidian"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-4 flex flex-wrap gap-2">
           {chips.map((chip, idx) => {
             const isDragging = dragIndex === idx;
             const isOver = overIndex === idx && dragIndex !== idx;
@@ -137,14 +137,14 @@ export const SkillsPlaygroundTile: React.FC = () => {
                   setOverIndex(null);
                 }}
                 onClick={() => handleClickPromote(idx)}
-                className={`group inline-flex cursor-grab items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-all duration-150 active:scale-95 active:cursor-grabbing ${
+                className={`group inline-flex min-h-[36px] cursor-grab items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 active:cursor-grabbing sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-[13px] ${
                   CATEGORY_STYLES[chip.category]
                 } ${isDragging ? 'opacity-45' : ''} ${
                   isOver ? 'scale-105 ring-2 ring-cobalt/40' : ''
                 } ${isPopped ? 'scale-105' : ''}`}
               >
-                <GripVertical className="h-3.5 w-3.5 opacity-45 transition-opacity group-hover:opacity-90" />
-                <span className="font-mono text-[10px] opacity-55">
+                <GripVertical className="h-3.5 w-3.5 opacity-50 transition-opacity group-hover:opacity-95" />
+                <span className="font-mono text-[10px] opacity-65">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{chip.label}</span>
@@ -155,7 +155,7 @@ export const SkillsPlaygroundTile: React.FC = () => {
       </div>
 
       {/* Legend & priority indicator */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-stoneBorder/75 pt-3.5 text-[11px] text-obsidian/60">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-stoneBorder/75 pt-3.5 text-[11.5px] text-obsidian/70">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-cobalt" /> 智能体与评测
@@ -167,7 +167,7 @@ export const SkillsPlaygroundTile: React.FC = () => {
             <span className="h-2 w-2 rounded-full bg-emeraldLive" /> 产品与效能
           </span>
         </div>
-        <span className="font-mono text-obsidian/50">当前置顶：{chips[0]?.label}</span>
+        <span className="font-mono text-obsidian/70">当前置顶：{chips[0]?.label}</span>
       </div>
     </section>
   );

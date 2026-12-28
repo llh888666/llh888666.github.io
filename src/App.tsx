@@ -19,6 +19,7 @@ import { EditorialPortrait } from './components/EditorialPortrait';
 import { CityMapTile } from './components/CityMapTile';
 import { YanxuShowcaseTile, InfraShowcaseTile } from './components/ProjectTiles';
 import { LiveWorkbenchHub } from './components/LiveWorkbenchHub';
+import { PlatformAtlasTile } from './components/PlatformAtlasTile';
 import { CareerTile } from './components/CareerTile';
 import { SkillsPlaygroundTile } from './components/SkillsPlaygroundTile';
 import { ConnectTile } from './components/ConnectTile';
@@ -98,25 +99,27 @@ export default function App() {
               </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <a
                 href="https://llh888666.github.io/product-lab/#portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sound.play('click')}
-                className="tactile-btn hidden border border-cobalt/30 bg-cobalt/[0.08] px-2.5 py-1.5 text-xs text-cobalt hover:border-cobalt hover:bg-cobalt hover:text-white sm:inline-flex"
+                className="tactile-btn min-h-[36px] border border-cobalt/30 bg-cobalt/[0.08] px-2.5 py-1.5 text-xs text-cobalt hover:border-cobalt hover:bg-cobalt hover:text-white sm:px-3"
               >
-                作品集与架构图谱
+                <span className="sm:hidden">作品集</span>
+                <span className="hidden sm:inline">作品集与架构图谱</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <button
                 type="button"
                 onClick={handleToggleSound}
                 aria-pressed={soundEnabled}
-                className={`tactile-btn border px-2.5 py-1.5 text-xs ${
+                aria-label={soundEnabled ? '关闭交互音效' : '开启交互音效'}
+                className={`tactile-btn min-h-[36px] min-w-[36px] border px-2.5 py-1.5 text-xs ${
                   soundEnabled
                     ? 'border-obsidian bg-obsidian text-white'
-                    : 'border-stoneBorder bg-porcelain text-obsidian/75 hover:border-obsidian/40 hover:text-obsidian'
+                    : 'border-stoneBorder bg-porcelain text-obsidian/80 hover:border-obsidian/40 hover:text-obsidian'
                 }`}
               >
                 {soundEnabled ? (
@@ -132,7 +135,8 @@ export default function App() {
               <button
                 type="button"
                 onClick={handlePrint}
-                className="tactile-btn border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-obsidian/40 sm:px-3"
+                aria-label="打印简介 PDF"
+                className="tactile-btn min-h-[36px] min-w-[36px] border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-obsidian/40 sm:px-3"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{topBar.printLabel}</span>
@@ -141,10 +145,11 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleDownloadVCard}
-                className="tactile-btn bg-cobalt px-3 py-1.5 text-xs text-white shadow-sm hover:bg-cobalt/90 sm:px-3.5"
+                className="tactile-btn min-h-[36px] bg-cobalt px-3 py-1.5 text-xs text-white shadow-sm hover:bg-cobalt/90 sm:px-3.5"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>{topBar.vcardLabel}</span>
+                <span className="sm:hidden">存名片</span>
+                <span className="hidden sm:inline">{topBar.vcardLabel}</span>
               </button>
             </div>
           </div>
@@ -239,23 +244,18 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Quick live project demo links (all original URLs preserved verbatim) */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 font-mono text-[11px] font-medium text-obsidian/50">
-                    {connectTile.quickDemosTitle}:
-                  </span>
-                  {connectTile.quickDemos.map((demo) => (
-                    <a
-                      key={demo.label}
-                      href={demo.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => sound.play('click')}
-                      className="inline-flex items-center gap-0.5 rounded-full border border-stoneBorder bg-canvas/80 px-2.5 py-1 text-[11.5px] font-medium text-obsidian/80 transition-colors hover:border-cobalt hover:bg-cobalt/[0.06] hover:text-cobalt"
+                {/* Key quantified proof strip (replaces redundant demo chips) */}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {profile.heroMetrics.map((m) => (
+                    <div
+                      key={m.value}
+                      className="rounded-inner border border-stoneBorder/90 bg-canvas/75 px-3 py-2"
                     >
-                      {demo.label}
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
+                      <div className="font-mono text-[13.5px] font-bold tracking-tight text-obsidian">
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 truncate text-[11px] text-obsidian/70">{m.label}</div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -266,12 +266,17 @@ export default function App() {
               <CityMapTile />
             </div>
 
-            {/* Row 1.5 (12 cols): Prominent Live Interactive Workbenches Showcase */}
+            {/* Row 2 (12 cols): Crisp Porcelain Live Interactive Workbenches Showcase */}
             <div className="lg:col-span-12">
               <LiveWorkbenchHub />
             </div>
 
-            {/* Row 2 (4 + 4 + 4 cols): Two Playable Project Tiles with Diagrams + Career Timeline */}
+            {/* Row 3 (12 cols): China Mobile CDN "One Platform, Three Middle-Platforms" Atlas */}
+            <div className="lg:col-span-12">
+              <PlatformAtlasTile onOpenLightbox={setLightboxImage} />
+            </div>
+
+            {/* Row 4 (4 + 4 + 4 cols): Two Playable Project Tiles + Career Timeline */}
             <div className="lg:col-span-4">
               <YanxuShowcaseTile onOpenLightbox={setLightboxImage} />
             </div>

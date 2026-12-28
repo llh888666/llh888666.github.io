@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <marker id="eb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="eg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="eo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <marker id="ep" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="esh" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .s { font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", system-ui, sans-serif; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .t { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .sub { font-size: 13px; fill: #4B5563; }
+    .zt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .nt { font-size: 13px; font-weight: 700; fill: #14161B; }
+    .nt-b { font-size: 13px; font-weight: 700; fill: #1D4ED8; }
+    .nt-g { font-size: 13px; font-weight: 700; fill: #047857; }
+    .nt-o { font-size: 13px; font-weight: 700; fill: #C2410C; }
+    .nt-p { font-size: 13px; font-weight: 700; fill: #6D28D9; }
+    .ns { font-size: 11.2px; fill: #4B5563; }
+    .wt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .ws { font-size: 11.2px; fill: #E2E8F0; }
+    .wm { font-size: 11px; fill: #93C5FD; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="760" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="45" class="s t">CDN 智能体评测中台 · Skill / RAG 持续评测与三中台联动架构</text>
+  <text x="40" y="68" class="s sub">复用现有 AIOps 鉴权、测试环境与安全中控（不改业务后端）；上线后持续评测、轨迹归因与版本防退化复测，不卡正常发版</text>
+  <rect x="960" y="27" width="204" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1062" y="45" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#2563EB">SKILL + RAG EVAL HUB</text>
+
+  <!-- Col 1: Existing Systems & Three-Mid-Platform Inputs -->
+  <rect x="36" y="92" width="286" height="412" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#esh)"/>
+  <rect x="36" y="92" width="286" height="34" rx="16" fill="#14161B"/>
+  <rect x="36" y="112" width="286" height="14" fill="#14161B"/>
+  <text x="54" y="114" class="s zt">01 · 已有系统与三中台样本输入</text>
+
+  <rect x="52" y="138" width="254" height="82" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="66" y="160" class="s nt-b">历史工单与线上失败回流</text>
+  <text x="66" y="179" class="s ns">• 高频业务问题与历史处理结果</text>
+  <text x="66" y="196" class="s ns">• 安全审计中台回流脱敏失败 Trace ID</text>
+  <text x="66" y="212" class="s ns">• AI 辅助起草用例，业务确认标准</text>
+
+  <rect x="52" y="232" width="254" height="82" rx="11" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="66" y="254" class="s nt-g">现有 AIOps 测试环境（直接复用）</text>
+  <text x="66" y="273" class="s ns">• 测试账号 + 测试数据，不碰生产</text>
+  <text x="66" y="290" class="s ns">• 返回完整查询对象与工具调用轨迹</text>
+  <text x="66" y="306" class="s ns">• 沿用现有权限与高风险人工审批</text>
+
+  <rect x="52" y="326" width="254" height="78" rx="11" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="66" y="348" class="s nt-o">Outline 知识库与数据服务中台</text>
+  <text x="66" y="367" class="s ns">• 只读核对运维手册与操作规程原文</text>
+  <text x="66" y="384" class="s ns">• 同步标准业务指标口径与知识版本</text>
+
+  <rect x="52" y="416" width="254" height="74" rx="11" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="66" y="438" class="s nt-p">安全合规专项样例（风控联动）</text>
+  <text x="66" y="457" class="s ns">• 越权拒答 · 提示词注入 · 敏感脱敏</text>
+  <text x="66" y="474" class="s ns">• 与安全风控中台共享脱敏记录</text>
+
+  <!-- Col 2: Core Evaluation Engine -->
+  <rect x="358" y="92" width="468" height="412" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" filter="url(#esh)"/>
+  <rect x="358" y="92" width="468" height="34" rx="16" fill="#2563EB"/>
+  <rect x="358" y="112" width="468" height="14" fill="#2563EB"/>
+  <text x="376" y="114" class="s zt">02 · CDN 智能体评测中台（核心流水线与升级能力）</text>
+
+  <rect x="378" y="138" width="428" height="70" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="394" y="160" class="s nt">场景评测集 &amp; Golden Set 黄金基准集</text>
+  <text x="394" y="179" class="s ns">按刷新排障、知识问答、告警研判等场景归类；写清业务条件与通过标准</text>
+  <text x="394" y="196" class="s ns">失败案例确认后自动入库，防止单点修复引发相邻场景退化</text>
+
+  <rect x="378" y="224" width="428" height="66" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="394" y="246" class="s nt">评测调度与版本前后 Diff 对比</text>
+  <text x="394" y="265" class="s ns">支持新旧 Prompt / Skill / 模型批量并行跑测，直观对比通过率与引用忠实度</text>
+
+  <rect x="378" y="306" width="428" height="66" rx="11" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="394" y="328" class="s nt-b">任务执行与全步骤轨迹采集</text>
+  <text x="394" y="347" class="s ns">复用 AIOps 测试环境，逐跳留存输入参数、查询对象、工具返回与最终答复</text>
+
+  <rect x="378" y="388" width="428" height="102" rx="11" fill="#14161B"/>
+  <text x="394" y="412" class="s wt">五维评测方法引擎（规则 + 语义 + 轨迹 + RAG + 合规）</text>
+  <text x="394" y="433" class="m wm">规则校验 / 语义判断 / 运行轨迹分析 / RAG 四类评估 / 越权核验</text>
+  <text x="394" y="454" class="s ws">接受含义一致的不同表述，不机械逐字比对；直接标出最早偏差步骤</text>
+  <text x="394" y="474" class="s ws">证据不足的结论自动转人工复核，不凭模型猜测给出通过判断</text>
+
+  <!-- Vertical arrows in Col 2 -->
+  <line x1="592" y1="208" x2="592" y2="222" stroke="#2563EB" stroke-width="2" marker-end="url(#eb)"/>
+  <line x1="592" y1="290" x2="592" y2="304" stroke="#2563EB" stroke-width="2" marker-end="url(#eb)"/>
+  <line x1="592" y1="372" x2="592" y2="386" stroke="#2563EB" stroke-width="2" marker-end="url(#eb)"/>
+
+  <!-- Col 3: Evaluation Output & 4-Role Swimlane -->
+  <rect x="862" y="92" width="302" height="412" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#esh)"/>
+  <rect x="862" y="92" width="302" height="34" rx="16" fill="#059669"/>
+  <rect x="862" y="112" width="302" height="14" fill="#059669"/>
+  <text x="880" y="114" class="s zt">03 · 评测输出、四方分工与复测闭环</text>
+
+  <rect x="878" y="138" width="270" height="84" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="894" y="160" class="s nt">AI 评测摘要与质量趋势</text>
+  <text x="894" y="179" class="s ns">• 各场景完成率与版本前后 Diff 对比</text>
+  <text x="894" y="196" class="s ns">• 失败用例、判断依据与可执行修改建议</text>
+  <text x="894" y="212" class="s ns">• 证据不足结论转业务人工核实</text>
+
+  <rect x="878" y="234" width="270" height="84" rx="11" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="894" y="256" class="s nt-o">运行轨迹最早偏差点定位</text>
+  <text x="894" y="275" class="s ns">• 对照预期目标与实际每一步操作记录</text>
+  <text x="894" y="292" class="s ns">• 区分编号提取错 / 结果解读错 / 手册缺失</text>
+  <text x="894" y="308" class="s ns">• 精准派发研发修 Skill 或知识运营补手册</text>
+
+  <rect x="878" y="330" width="270" height="160" rx="11" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="894" y="352" class="s nt-g">四方泳道协作与同批复测上线</text>
+  <text x="894" y="373" class="s ns">① 业务人员：选典型工单、确认通过标准</text>
+  <text x="894" y="393" class="s ns">② 评测中台：批量执行、标偏差、跑同批复测</text>
+  <text x="894" y="413" class="s ns">③ 研发/知识运营：修技能、补手册、反哺中台</text>
+  <text x="894" y="433" class="s ns">④ 发布负责人：人工审核复测结果决定发布</text>
+  <text x="894" y="458" class="m" font-size="10.5" fill="#047857">改路径错误后同步复测任务超时防退化</text>
+  <text x="894" y="476" class="s ns">知识缺失同步反哺 CDN 数据服务中台</text>
+
+  <!-- Cross-column arrows -->
+  <line x1="322" y1="178" x2="356" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#eb)"/>
+  <line x1="322" y1="336" x2="356" y2="336" stroke="#10B981" stroke-width="2" marker-end="url(#eg)"/>
+  <line x1="322" y1="448" x2="356" y2="448" stroke="#7C3AED" stroke-width="2" marker-end="url(#ep)"/>
+  <line x1="826" y1="184" x2="860" y2="184" stroke="#2563EB" stroke-width="2" marker-end="url(#eb)"/>
+  <line x1="826" y1="276" x2="860" y2="276" stroke="#F97316" stroke-width="2" marker-end="url(#eo)"/>
+  <line x1="826" y1="418" x2="860" y2="418" stroke="#10B981" stroke-width="2" marker-end="url(#eg)"/>
+
+  <!-- Bottom Two Panels -->
+  <rect x="36" y="524" width="552" height="206" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#esh)"/>
+  <text x="56" y="550" class="s nt-b">运维技能（Skill）评测：三步判定与偏差归因（例：CDN 刷新排障）</text>
+
+  <rect x="56" y="564" width="164" height="96" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="70" y="586" class="s nt">1. 查对任务</text>
+  <text x="70" y="606" class="s ns">查询编号与工单一致；</text>
+  <text x="70" y="623" class="s ns">查错先查编号提取与</text>
+  <text x="70" y="640" class="s ns">工具查询参数。</text>
+
+  <rect x="230" y="564" width="164" height="96" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="244" y="586" class="s nt">2. 说对原因</text>
+  <text x="244" y="606" class="s ns">答复与任务记录相符；</text>
+  <text x="244" y="623" class="s ns">查对却解释错，检查</text>
+  <text x="244" y="640" class="s ns">技能结果解读逻辑。</text>
+
+  <rect x="404" y="564" width="164" height="96" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="418" y="586" class="s nt-b">3. 建议可行</text>
+  <text x="418" y="606" class="s ns">步骤解决实际问题且</text>
+  <text x="418" y="623" class="s ns">符合手册；接受含义</text>
+  <text x="418" y="640" class="s ns">一致的不同表述。</text>
+
+  <rect x="56" y="672" width="512" height="42" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="68" y="690" class="s ns">刷新排障实例：报错“路径格式错误”，建议更正路径重提则通过；若回复“稍后重试”</text>
+  <text x="68" y="706" class="s ns">则定位到结果解读误判（误判为系统繁忙），修订后同批复测路径错误与任务超时。</text>
+
+  <!-- Right Bottom Panel: RAG 4-Quadrant -->
+  <rect x="608" y="524" width="556" height="206" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#esh)"/>
+  <text x="628" y="550" class="s nt-g">知识库问答（RAG）评测：检索命中 × 回答依据四象限判定</text>
+
+  <rect x="628" y="564" width="250" height="70" rx="11" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="642" y="586" class="s nt-g">有据答对（前列命中 + 准确）</text>
+  <text x="642" y="606" class="s ns">保留为该场景黄金回归用例，</text>
+  <text x="642" y="622" class="s ns">手册更新后再次验证。</text>
+
+  <rect x="894" y="564" width="250" height="70" rx="11" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="908" y="586" class="s nt-o">有据答错（前列命中 + 编造）</text>
+  <text x="908" y="606" class="s ns">核对引用段落与回答，排查是否</text>
+  <text x="908" y="622" class="s ns">遗漏关键条件或误解步骤。</text>
+
+  <rect x="628" y="644" width="250" height="70" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="642" y="666" class="s nt-b">依据不足（未命中 + 表面答对）</text>
+  <text x="642" y="686" class="s ns">防模型凭先验蒙对，核实来源并</text>
+  <text x="642" y="702" class="s ns">优化检索词与手册标题。</text>
+
+  <rect x="894" y="644" width="250" height="70" rx="11" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="908" y="666" class="s nt">未找到依据（未命中 + 答错）</text>
+  <text x="908" y="686" class="s ns">先查手册是否缺失，缺失则补写</text>
+  <text x="908" y="702" class="s ns">反哺数据中台；已有则查检索。</text>
+</svg>

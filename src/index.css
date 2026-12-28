@@ -35,7 +35,12 @@
   }
 
   .tactile-btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-inner font-medium transition-all duration-150 active:scale-[0.97];
+    @apply inline-flex items-center justify-center gap-1.5 rounded-inner font-medium transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-none ring-2 ring-cobalt/70 ring-offset-2 ring-offset-canvas;
   }
 }
 

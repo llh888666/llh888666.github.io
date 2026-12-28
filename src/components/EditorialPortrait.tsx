@@ -169,10 +169,10 @@ export const EditorialPortrait: React.FC<EditorialPortraitProps> = ({ onOpenLigh
             key={key}
             type="button"
             onClick={() => handleMode(key)}
-            className={`rounded-full px-2 py-0.5 font-medium transition-colors ${
+            className={`min-h-[26px] rounded-full px-2.5 py-0.5 font-medium transition-colors ${
               mode === key
                 ? 'bg-obsidian text-white'
-                : 'text-obsidian/60 hover:text-obsidian'
+                : 'text-obsidian/70 hover:text-obsidian'
             }`}
           >
             {label}
