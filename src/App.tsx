@@ -18,6 +18,7 @@ import { downloadVCard } from './vcard';
 import { EditorialPortrait } from './components/EditorialPortrait';
 import { CityMapTile } from './components/CityMapTile';
 import { YanxuShowcaseTile, InfraShowcaseTile } from './components/ProjectTiles';
+import { LiveWorkbenchHub } from './components/LiveWorkbenchHub';
 import { CareerTile } from './components/CareerTile';
 import { SkillsPlaygroundTile } from './components/SkillsPlaygroundTile';
 import { ConnectTile } from './components/ConnectTile';
@@ -263,6 +264,11 @@ export default function App() {
             {/* Row 1 Right (5 cols): Dark Stylized City Map & Live Clock Tile */}
             <div className="lg:col-span-5">
               <CityMapTile />
+            </div>
+
+            {/* Row 1.5 (12 cols): Prominent Live Interactive Workbenches Showcase */}
+            <div className="lg:col-span-12">
+              <LiveWorkbenchHub />
             </div>
 
             {/* Row 2 (4 + 4 + 4 cols): Two Playable Project Tiles with Diagrams + Career Timeline */}

@@ -100,6 +100,43 @@ export const SITE_CONTENT = {
     footerNote: '当前专注：AIOps · 三大中台 · 研序',
   },
 
+  liveWorkbenches: {
+    title: '在线业务系统体验区',
+    badge: '免密直达 · 无需登录',
+    subtitle: '以下三套工作台均由个人 GitHub 真实业务仓库同源构建并脱敏部署，点开即可直接操作完整业务流程。',
+    atlasLabel: '7 大项目与 10 张架构图谱',
+    atlasUrl: 'https://llh888666.github.io/product-lab/#portfolio',
+    items: [
+      {
+        id: 'yanxu',
+        title: '研序研发工作台 V2',
+        metric: '10 模块 · 扣减率 10%→5%',
+        accent: '#07685F',
+        summary: '体验需求登记、任务拆解、版本评审与六步走材料缺项核查全流程，支持一键切换管理员/产品/研发视角。',
+        tags: ['Vue 3 + FastAPI', '六步走核查', 'COSMIC 自检'],
+        href: 'https://llh888666.github.io/product-lab/yanxu/',
+      },
+      {
+        id: 'aidn',
+        title: 'AIDN 智算运营控制台',
+        metric: '16 模块 · 语义缓存/拦截',
+        accent: '#2563EB',
+        summary: '操作 16 个网关与算力模块、查看 GPU 显存与 ECharts 用量趋势，现场试跑「模型路由 → 模拟调用」验证缓存命中与安全拦截。',
+        tags: ['Higress + GPUStack', '模拟调用', 'RBAC 审计'],
+        href: 'https://llh888666.github.io/product-lab/aidn/',
+      },
+      {
+        id: 'iptv',
+        title: '新疆移动 IPTV 调度平台',
+        metric: '跨厂商回源 · 1 人月交付',
+        accent: '#F97316',
+        summary: '实测华为/中兴双域回源路由计算、策略版本下发、媒资黑名单拦截与告警闭环处置，内置浏览器 SQLite 引擎。',
+        tags: ['OpenResty 选路', '黑名单 16s 生效', 'SQLite 沙盒'],
+        href: 'https://llh888666.github.io/product-lab/iptv/',
+      },
+    ],
+  },
+
   projectYanxu: {
     title: '研序 · 研发效能工作台',
     badge: '扣减率 10% → 5%',
