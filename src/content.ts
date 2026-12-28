@@ -76,8 +76,8 @@ export const SITE_CONTENT = {
       lifestyleCaption: '李立宏 · 阿勒泰',
     },
     bioLines: [
-      '专注企业级 AI 应用从 0 到 1 规划与全栈工程落地，覆盖智能运维智能体、研发效能与 AI 算力网关治理。',
-      '兼具 FDE 前线交付与独立全栈开发能力（Vue 3 / React + FastAPI + MCP / RAG / Higress），研序 V2、AIDN 与 IPTV 三个在线系统均与 GitHub 真实业务仓库同源，可直接跑通完整业务流程。',
+      '专注企业级 AI 应用从 0 到 1 架构与全栈工程落地，覆盖智能运维智能体、AI 研发效能与算力网关治理。',
+      '兼具 FDE 前线交付与独立全栈能力（FastAPI / asyncio / Pydantic JSON Mode + Vue 3 / SSE + MCP / RAG Rerank / Higress 语义缓存与 TTFT 优化），研序 V2、AIDN、IPTV 三套在线系统均与 GitHub 真实业务仓库同源，可直接跑通完整业务流。',
     ],
     primaryCta: '预约 20 分钟交流',
     copyEmailCta: '复制邮箱',
