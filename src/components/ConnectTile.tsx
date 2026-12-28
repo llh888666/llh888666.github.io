@@ -159,7 +159,7 @@ export const ConnectTile: React.FC<ConnectTileProps> = ({ onOpenBooking, onNotif
               onClick={() => sound.play('click')}
               className="inline-flex min-h-[32px] items-center gap-0.5 font-semibold text-cobalt hover:underline"
             >
-              10 张架构图谱
+              16 张架构图谱
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>

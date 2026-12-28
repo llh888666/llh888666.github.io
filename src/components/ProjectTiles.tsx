@@ -34,15 +34,15 @@ export const YanxuShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
         {/* Crisp Positioning / Pain / Value summary */}
         <dl className="mt-2.5 space-y-1 text-xs leading-relaxed">
           <div>
-            <dt className="inline font-bold text-obsidian">定位：</dt>
+            <dt className="inline font-bold text-obsidian">产品定位：</dt>
             <dd className="inline text-obsidian/75">{projectYanxu.positioning}</dd>
           </div>
           <div>
-            <dt className="inline font-bold text-[#B45309]">痛点：</dt>
+            <dt className="inline font-bold text-[#B45309]">解决痛点：</dt>
             <dd className="inline text-obsidian/75">{projectYanxu.pain}</dd>
           </div>
           <div>
-            <dt className="inline font-bold text-[#047857]">价值：</dt>
+            <dt className="inline font-bold text-[#047857]">核心业务价值：</dt>
             <dd className="inline font-medium text-obsidian">{projectYanxu.value}</dd>
           </div>
         </dl>
@@ -71,7 +71,7 @@ export const YanxuShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
             />
           </div>
           <div className="flex items-center justify-between gap-2 border-t border-stoneBorder/80 bg-porcelain px-2.5 py-1.5 text-[11px]">
-            <span className="truncate font-medium text-obsidian/75">Pi Agent 三卡片工作台架构</span>
+            <span className="truncate font-medium text-obsidian/75">研序 · 从需求到送审</span>
             <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-cobalt">
               <ZoomIn className="h-3 w-3" />
               放大查看
@@ -162,6 +162,28 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
   const [secondsLeft, setSecondsLeft] = useState(16);
 
   const activeMode = projectInfra.modes[modeIndex];
+  const brief = [
+  [
+    "为业务团队提供统一入口，调用自有服务器和外部大模型。",
+    "敏感数据不能随意外发，重复问题消耗算力，各部门用量难核算。",
+    "敏感请求留在本地，常见问答可复用结果，部门能查清每次调用的成本。"
+  ],
+  [
+    "让华为和中兴两套视频库互为备份，统一决定从哪里取片。",
+    "两套系统分别存片占用空间，一侧故障时需要人工切换。",
+    "按每部片副本从 7 份减至 4 份测算，同等空间理论上可多存 75% 的片源。"
+  ],
+  [
+    "利用空闲机顶盒为附近用户分发视频，分担中心节点的流量。",
+    "晚高峰视频流量集中，部分家庭设备的空闲上传带宽却没有利用。",
+    "286 台试点终端累计分发 14.82 TB，峰值带宽达到 327 Mbps。"
+  ],
+  [
+    "在借用家庭设备带宽时，优先保障用户正常看电视。",
+    "机顶盒性能有差异，设备忙碌或断开时继续分发会影响观看。",
+    "发现超载就减少分发或退出调度，保留常规节点接替服务。"
+  ]
+][modeIndex];
 
   useEffect(() => {
     if (!running) return;
@@ -211,16 +233,16 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
         {/* Crisp Positioning / Pain / Value summary */}
         <dl className="mt-2.5 space-y-1 text-xs leading-relaxed">
           <div>
-            <dt className="inline font-bold text-obsidian">定位：</dt>
-            <dd className="inline text-obsidian/75">{projectInfra.positioning}</dd>
+            <dt className="inline font-bold text-obsidian">产品定位：</dt>
+            <dd className="inline text-obsidian/75">{brief[0]}</dd>
           </div>
           <div>
-            <dt className="inline font-bold text-[#B45309]">痛点：</dt>
-            <dd className="inline text-obsidian/75">{projectInfra.pain}</dd>
+            <dt className="inline font-bold text-[#B45309]">解决痛点：</dt>
+            <dd className="inline text-obsidian/75">{brief[1]}</dd>
           </div>
           <div>
-            <dt className="inline font-bold text-[#047857]">价值：</dt>
-            <dd className="inline font-medium text-obsidian">{projectInfra.value}</dd>
+            <dt className="inline font-bold text-[#047857]">核心业务价值：</dt>
+            <dd className="inline font-medium text-obsidian">{brief[2]}</dd>
           </div>
         </dl>
 
@@ -307,7 +329,7 @@ export const InfraShowcaseTile: React.FC<ShowcaseTileProps> = ({ onOpenLightbox 
               <div className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-obsidian/70">
                 <ShieldCheck className="h-3.5 w-3.5 text-emeraldLive" />
                 <span>
-                  {running ? `边缘生效倒计时 ${secondsLeft}s` : `实测指标 ${activeMode.latency}`}
+                  {running ? `边缘生效倒计时 ${secondsLeft}s` : `示例指标 ${activeMode.latency}`}
                 </span>
               </div>
             </div>
