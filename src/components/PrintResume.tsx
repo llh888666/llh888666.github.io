@@ -54,7 +54,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
         </section>
 
         {/* Portfolio Callout Box */}
-        <section className="mt-2.5 rounded-[6px] border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-[10.2px] leading-[1.48]">
+        <section className="mt-2.5 rounded-[6px] border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-[11px] leading-[1.48]">
           <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-[#1E3A8A]">
             <span>{r.portfolioBox.title}</span>
             <span className="font-mono text-[10px] font-semibold">
@@ -72,7 +72,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
             {r.workExperience.map((w) => (
               <div key={w.company} className="resume-block">
                 <div className="flex items-baseline justify-between gap-2">
-                  <div className="text-[11.2px] font-bold text-[#0F172A]">
+                  <div className="text-[12px] font-bold text-[#0F172A]">
                     {w.company}
                     <span className="ml-2 font-semibold text-[#1D4ED8]">{w.role}</span>
                   </div>
@@ -80,7 +80,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
                     {w.period}
                   </span>
                 </div>
-                <ul className="mt-1 space-y-0.5 text-[10.3px] leading-[1.5] text-[#1E293B]">
+                <ul className="mt-1 space-y-0.5 text-[10.6px] leading-[1.5] text-[#1E293B]">
                   {w.bullets.map((b) => (
                     <li key={b.label} className="resume-li">
                       <strong className="text-[#0F172A]">【{b.label}】</strong>
@@ -88,44 +88,6 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Core Projects */}
-        <section className="resume-section mt-3">
-          <h2 className="resume-h2">核心项目经历</h2>
-          <div className="mt-1.5 space-y-2.5">
-            {r.coreProjects.map((p) => (
-              <div key={p.index} className="resume-block">
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="text-[11.2px] font-bold text-[#0F172A]">
-                    <span className="mr-1.5 font-mono text-[#1D4ED8]">{p.index}</span>
-                    {p.title}
-                    <span className="ml-2 font-semibold text-[#334155]">{p.role}</span>
-                  </div>
-                  <span className="shrink-0 font-mono text-[10px] font-semibold text-[#475569]">
-                    {p.period}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[10.2px] leading-[1.48] text-[#334155]">{p.background}</p>
-                <ul className="mt-1 space-y-0.5 text-[10.2px] leading-[1.5] text-[#1E293B]">
-                  {p.bullets.map((b) => (
-                    <li key={b.label} className="resume-li">
-                      <strong className="text-[#0F172A]">【{b.label}】</strong>
-                      {b.text}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-0.5 text-[10.2px] leading-[1.48] text-[#0F172A]">
-                  <strong>{p.result}</strong>
-                  {p.demoUrl && (
-                    <span className="ml-1.5 font-mono text-[9.8px] font-medium text-[#1D4ED8]">
-                      ｜ {p.demoLabel}：{p.demoUrl}
-                    </span>
-                  )}
-                </p>
               </div>
             ))}
           </div>
@@ -146,7 +108,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
                     {w.period}
                   </span>
                 </div>
-                <ul className="mt-0.5 space-y-0.5 text-[10.2px] leading-[1.48] text-[#1E293B]">
+                <ul className="mt-0.5 space-y-0.5 text-[11px] leading-[1.48] text-[#1E293B]">
                   {w.bullets.map((b) => (
                     <li key={b.label} className="resume-li">
                       <strong className="text-[#0F172A]">【{b.label}】</strong>
@@ -158,6 +120,45 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
             ))}
           </div>
         </section>
+        {/* Core Projects */}
+        <section className="resume-section mt-3">
+          <h2 className="resume-h2">核心项目经历</h2>
+          <div className="mt-1.5 space-y-2.5">
+            {r.coreProjects.map((p) => (
+              <div key={p.index} className={p.index === "02" ? "resume-block resume-page-break" : "resume-block"}>
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="text-[12px] font-bold text-[#0F172A]">
+                    <span className="mr-1.5 font-mono text-[#1D4ED8]">{p.index}</span>
+                    {p.title}
+                    <span className="ml-2 font-semibold text-[#334155]">{p.role}</span>
+                  </div>
+                  <span className="shrink-0 font-mono text-[10px] font-semibold text-[#475569]">
+                    {p.period}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] leading-[1.48] text-[#334155]">{p.background}</p>
+                <ul className="mt-1 space-y-0.5 text-[10.6px] leading-[1.5] text-[#1E293B]">
+                  {p.bullets.map((b) => (
+                    <li key={b.label} className="resume-li">
+                      <strong className="text-[#0F172A]">【{b.label}】</strong>
+                      {b.text}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-0.5 text-[11px] leading-[1.48] text-[#0F172A]">
+                  <strong>{p.result}</strong>
+                  {p.demoUrl && (
+                    <span className="ml-1.5 font-mono text-[9.8px] font-medium text-[#1D4ED8]">
+                      ｜ {p.demoLabel}：{p.demoUrl}
+                    </span>
+                  )}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        
 
         {/* Education */}
         <section className="resume-section mt-3">
@@ -175,7 +176,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
                 {r.education.period}
               </span>
             </div>
-            <p className="mt-0.5 text-[10.2px] leading-[1.48] text-[#1E293B]">
+            <p className="mt-0.5 text-[11px] leading-[1.48] text-[#1E293B]">
               <strong>GPA：</strong>
               {r.education.gpa} ｜ <strong>荣誉奖项：</strong>
               {r.education.honors} ｜ <strong>核心课程：</strong>
@@ -187,7 +188,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
         {/* Professional Skills & Certifications */}
         <section className="resume-section mt-3">
           <h2 className="resume-h2">专业技能与资质</h2>
-          <ul className="mt-1.5 space-y-1 text-[10.2px] leading-[1.5] text-[#1E293B]">
+          <ul className="mt-1.5 space-y-1 text-[10.6px] leading-[1.5] text-[#1E293B]">
             {r.skills.map((s) => (
               <li key={s.label} className="resume-li">
                 <strong className="text-[#0F172A]">{s.label}：</strong>
@@ -217,7 +218,7 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ standalone = false }) 
                 <img
                   src={fig.src}
                   alt={fig.title}
-                  className="max-h-[340px] w-full object-contain"
+                  className={fig.code === "图 2" ? "max-h-[436px] w-full object-contain" : "max-h-[340px] w-full object-contain"}
                 />
               </div>
               <figcaption className="mt-1.5 text-[10px] leading-snug text-[#334155]">

@@ -54,6 +54,9 @@ export default function App() {
 
   const handlePrint = () => {
     sound.play('click');
+    const previousTitle = document.title;
+    document.title = '李立宏-AI产品经理';
+    window.addEventListener('afterprint', () => { document.title = previousTitle; }, { once: true });
     window.print();
   };
 
@@ -153,12 +156,12 @@ export default function App() {
               </button>
 
               <a
-                href="./resume.pdf"
-                target="_blank"
+                href="./李立宏-AI产品经理.pdf"
+                download="李立宏-AI产品经理.pdf"
                 rel="noopener noreferrer"
                 onClick={() => sound.play('click')}
-                className="tactile-btn hidden min-h-[36px] border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-cobalt hover:text-cobalt md:inline-flex"
-                title="在线预览或下载优化版完整简历 PDF"
+                className="tactile-btn inline-flex min-h-[36px] border border-stoneBorder bg-porcelain px-2.5 py-1.5 text-xs text-obsidian hover:border-cobalt hover:text-cobalt"
+                title="下载李立宏的 AI 产品经理简历"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>简历 PDF</span>
