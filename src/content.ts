@@ -230,14 +230,14 @@ export const SITE_CONTENT = {
       {
         period: '2023.11 — 2024.05',
         company: '深信服科技',
-        role: 'FDE 实习生',
-        summary: '梳理客户拓扑、划分托管云安全域并验证连通性，输出 30 余次方案汇报。',
+        role: 'FDE / 解决方案实习生',
+        summary: '参与广东高校“3+2+1”云网安全改造与托管云交付，思科模拟器验证分区分域连通性，输出 30+ 次定制方案（满意度 95%）。',
       },
       {
         period: '2023.06 — 2023.10',
         company: '武汉金山云',
-        role: '后端开发实习生',
-        summary: '用 Java 实现 CDN 高负载节点摘除与恢复调度，开发 Python/Shell 监控脚本。',
+        role: '后端开发实习生 · 边缘云',
+        summary: '参与大数据边缘云平台研发：Java 实现节点过载摘除与回滚，机器学习预测区域流量，Python 机器人运维并用 Power BI 建带宽看板。',
       },
     ] as CareerEntry[],
   },
