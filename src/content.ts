@@ -77,7 +77,7 @@ export const SITE_CONTENT = {
     },
     bioLines: [
       '专注智能运维智能体、研发效能与算力治理，现负责中国移动集团 CDN 方向 AI 产品。',
-      '从一线排障与交付环节切入，划清智能体执行与人工确认边界；遇到需要快速验证的想法，自己写规格、搭原型并完成联调。',
+      '兼具 FDE 前线交付与独立全栈开发能力：以 SDD 规格驱动独立完成 Vue 3 / React + FastAPI 编码、联调与上线；研序、AIDN、IPTV 三个在线演示均与 GitHub 真实业务系统同源，可直接跑通完整业务流程。',
     ],
     primaryCta: '预约 20 分钟交流',
     copyEmailCta: '复制邮箱',
