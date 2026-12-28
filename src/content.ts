@@ -76,8 +76,8 @@ export const SITE_CONTENT = {
       lifestyleCaption: '李立宏 · 阿勒泰',
     },
     bioLines: [
-      '专注企业级 AI 应用从 0 到 1 架构与全栈工程落地，统筹中国移动集团 CDN「一平台三中台」（AIOps + 数据服务 / 评测 / AI 安全审计）与算力网关治理。',
-      '兼具 FDE 前线交付与独立全栈能力（FastAPI / asyncio / Pydantic JSON Mode + Vue 3 / SSE + MCP / RAG Rerank / Higress 语义缓存与 TTFT 优化），研序 V2、AIDN、IPTV 三套在线系统均与 GitHub 真实业务仓库同源，可直接跑通完整业务流。',
+      '负责中国移动集团 CDN「一平台三中台」（AIOps + 数据 / 评测 / 安全审计）与算力网关产品落地。',
+      'FDE 独立全栈构建（FastAPI · Vue 3 · MCP · Higress）；研序 V2、AIDN、IPTV 三套在线系统均与 GitHub 同源可交互。',
     ],
     primaryCta: '预约 20 分钟交流',
     copyEmailCta: '复制邮箱',
@@ -97,14 +97,14 @@ export const SITE_CONTENT = {
     zoomCity: '城市',
     zoomDistrict: '街区',
     beaconLabel: '工作坐标',
-    footerNote: '当前专注：一平台三中台（数据 · 评测 · 安全审计）· 研序',
+    footerNote: '当前专注：AIOps · 三大中台 · 研序',
   },
 
   projectYanxu: {
     title: '研序 · 研发效能工作台',
     badge: '扣减率 10% → 5%',
     description:
-      '用需求 ID 串起交付批次、测试记录与归档原件，按条目核查缺项与扣减风险。已审批次核查扣减率较历史水平下降约 5 个百分点。',
+      '以需求 ID 贯通交付批次、测试记录与六步走原件，前置拦截缺项与 COSMIC 扣减风险。',
     demoLabel: '进入工作台',
     demoUrl: 'https://llh888666.github.io/product-lab/yanxu/',
     diagramSrc: './images/yanxu.png',
@@ -150,7 +150,7 @@ export const SITE_CONTENT = {
     title: 'AIDN · IPTV · HCDN',
     badge: '端边协同 · 302 调度',
     description:
-      'Higress 统一路由自有 GPUStack 与外部模型；新疆 IPTV 经 OpenResty 统一回源；联通广东 HCDN 聚合机顶盒端侧算力并配置四重过载 302 兜底。',
+      'Higress 路由混合算力、OpenResty 统一双厂商 IPTV 回源、HCDN 盘活机顶盒端侧分发并配过载兜底。',
     primaryDemoLabel: 'AIDN 控制台',
     primaryDemoUrl: 'https://llh888666.github.io/product-lab/aidn/',
     secondaryDemoLabel: 'IPTV 调度',
@@ -219,25 +219,25 @@ export const SITE_CONTENT = {
         period: '2026.04 — 至今',
         company: '卓望信息技术（北京）',
         role: 'AI 产品经理',
-        summary: '负责中国移动集团 CDN「一平台三中台」AI 架构规划与落地，覆盖 AIOps、数据服务/评测/安全审计三中台、研序与 AIDN。',
+        summary: '统筹集团 CDN「一平台三中台」架构与落地，交付 AIOps、研序与 AIDN。',
       },
       {
         period: '2024.07 — 2026.04',
         company: '联通（广东）产业互联网',
         role: 'AI 解决方案架构师',
-        summary: '支撑智慧港口、政务云与 HCDN 家庭终端边缘分发试点，主导编制 3 项省级团标。',
+        summary: '落地智慧港口、政务云与 HCDN 边缘分发试点，主导 3 项省级团标。',
       },
       {
         period: '2023.11 — 2024.05',
         company: '深信服科技（实习）',
         role: 'FDE / 解决方案',
-        summary: '参与广东高校“3+2+1”云网安全改造与托管云交付，思科模拟器验证分区分域连通性，输出 30+ 次定制方案（满意度 95%）。',
+        summary: '交付高校“3+2+1”云网改造与托管云拓扑验证，30+ 次汇报满意度 95%。',
       },
       {
         period: '2023.06 — 2023.10',
         company: '武汉金山云（实习）',
         role: '后端开发 · 边缘云',
-        summary: '参与大数据边缘云平台研发：Java 实现节点过载摘除与回滚，机器学习预测区域流量，Python 机器人运维并用 Grafana 搭带宽监控看板。',
+        summary: 'Java 节点过载摘除回滚、ML 流量预测、Python 运维机器人与 Grafana 看板。',
       },
     ] as CareerEntry[],
   },
@@ -262,8 +262,8 @@ export const SITE_CONTENT = {
   },
 
   connectTile: {
-    title: '开启对话与项目演示',
-    subtitle: '点击可一键复制微信或拨打电话；所有线上项目演示均保留原链接，可直接打开。',
+    title: '联系与在线演示',
+    subtitle: '一键复制微信或直拨电话；所有在线系统均可直接打开体验。',
     quickDemosTitle: '在线项目直达',
     quickDemos: [
       { label: '全部项目与架构', href: 'https://llh888666.github.io/product-lab/#projects' },
