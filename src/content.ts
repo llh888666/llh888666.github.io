@@ -83,9 +83,24 @@ export const SITE_CONTENT = {
     copyEmailCta: '复制邮箱',
     copiedEmailCta: '已复制邮箱',
     heroMetrics: [
-      { value: '10% → 5%', label: '研序已审批次 · 工作量扣减率' },
-      { value: '3 → 1 人月', label: 'IPTV 跨厂商调度独立交付提效' },
-      { value: '3 套免密系统', label: 'GitHub 同源 · 16 张架构图' },
+      {
+        tag: '01 · 售前交付',
+        accent: '#2563EB',
+        title: '售前方案与生态沟通',
+        desc: '曾任售前与生态合作岗位，擅长客户痛点穿透、方案宣讲与千万级 POC 控标（30+ 汇报 95% 满意）。',
+      },
+      {
+        tag: '02 · 全栈开发',
+        accent: '#07685F',
+        title: '前线全栈与极速交付',
+        desc: '熟悉 FastAPI / Vue 3 / MCP 与网关调度，能独立写规格、编代码并现场联调落地（IPTV 3→1 人月）。',
+      },
+      {
+        tag: '03 · 智能体评测',
+        accent: '#7C3AED',
+        title: 'Agent 评测与问题定位',
+        desc: '基于 Harness 隔离回放、轨迹分析与版本 Diff 精准定位智能体偏差点并驱动闭环优化（扣减 10%→5%）。',
+      },
     ],
   },
 

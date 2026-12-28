@@ -266,17 +266,29 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Key quantified proof strip (replaces redundant demo chips) */}
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {/* FDE Three-Quadrant Capability Strip: Presales · Full-Stack Dev · Agent Eval */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {profile.heroMetrics.map((m) => (
                     <div
-                      key={m.value}
-                      className="rounded-inner border border-stoneBorder/90 bg-canvas/75 px-3 py-2"
+                      key={m.tag}
+                      className="relative overflow-hidden rounded-inner border border-stoneBorder/90 bg-canvas/80 px-3 py-2.5"
                     >
-                      <div className="font-mono text-[13.5px] font-bold tracking-tight text-obsidian">
-                        {m.value}
+                      <span
+                        className="absolute inset-x-0 top-0 h-[2.5px]"
+                        style={{ backgroundColor: m.accent }}
+                      />
+                      <div
+                        className="font-mono text-[10.5px] font-bold tracking-tight"
+                        style={{ color: m.accent }}
+                      >
+                        {m.tag}
                       </div>
-                      <div className="mt-0.5 truncate text-[11px] text-obsidian/70">{m.label}</div>
+                      <div className="mt-0.5 text-[12.5px] font-bold text-obsidian">
+                        {m.title}
+                      </div>
+                      <p className="mt-1 text-[11px] leading-[1.45] text-obsidian/75">
+                        {m.desc}
+                      </p>
                     </div>
                   ))}
                 </div>
