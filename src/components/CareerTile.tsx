@@ -30,11 +30,13 @@ export const CareerTile: React.FC = () => {
                   idx === 0 ? 'bg-emeraldLive ring-2 ring-emeraldLive/25' : 'bg-obsidian/35'
                 }`}
               />
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                <h3 className="font-display text-[13.5px] font-bold text-obsidian">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="min-w-0 truncate font-display text-[13px] font-bold text-obsidian">
                   {item.company}
                 </h3>
-                <span className="font-mono text-[10.5px] text-obsidian/50">{item.period}</span>
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10.5px] text-obsidian/50">
+                  {item.period}
+                </span>
               </div>
               <p className="mt-0.5 text-xs font-medium text-cobalt">{item.role}</p>
               <p className="mt-0.5 text-[12px] leading-relaxed text-obsidian/70">{item.summary}</p>
