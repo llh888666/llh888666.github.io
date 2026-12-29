@@ -26,6 +26,11 @@
   body {
     overflow-x: hidden;
   }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
 }
 
 @layer components {
@@ -120,8 +125,11 @@
   color: #0F172A;
   padding-left: 8px;
   border-left: 3.5px solid #1D4ED8;
-  border-bottom: 1px solid #E2E8F0;
-  padding-bottom: 3px;
+  padding-bottom: 1px;
+}
+
+.resume-page {
+  min-height: 274mm;
 }
 
 .resume-li {
@@ -151,7 +159,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 11mm 12mm;
+    margin: 10mm 11mm;
   }
 
   html,

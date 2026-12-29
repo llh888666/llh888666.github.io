@@ -213,7 +213,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Action buttons, direct WeChat / Phone / Email chips, and preserved 1-click demo links */}
+              {/* Primary Actions (Row 1) + Direct Contact Strip (Row 2) */}
               <div className="mt-5 flex flex-col gap-3 border-t border-stoneBorder/75 pt-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <a
@@ -224,7 +224,7 @@ export default function App() {
                     className="tactile-btn min-h-[42px] bg-[#07685F] px-5 py-2.5 text-[14.5px] font-bold text-white shadow-md hover:bg-[#06534C]"
                   >
                     进入研序工作台
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
 
                   <button
@@ -235,19 +235,31 @@ export default function App() {
                     }}
                     className="tactile-btn min-h-[42px] bg-cobalt px-4 py-2.5 text-[13.5px] text-white shadow-sm hover:bg-cobalt/90"
                   >
-                    <Calendar className="h-3.5 w-3.5" />
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     {profile.primaryCta}
                   </button>
 
+                  <a
+                    href="./李立宏-AI产品经理.pdf"
+                    download="李立宏-AI产品经理.pdf"
+                    onClick={() => sound.play('click')}
+                    className="tactile-btn min-h-[42px] border border-obsidian/20 bg-porcelain px-3.5 py-2.5 text-[13px] font-semibold text-obsidian hover:border-cobalt hover:text-cobalt"
+                  >
+                    <Download className="h-3.5 w-3.5 text-cobalt" aria-hidden="true" />
+                    下载简历 PDF
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => handleCopyField('wechat', '微信号', profile.wechat)}
-                    className="tactile-btn border border-emeraldLive/35 bg-emeraldLive/[0.08] px-3 py-2 text-xs text-[#047857] hover:bg-emeraldLive hover:text-white"
+                    className="tactile-btn min-h-[36px] border border-emeraldLive/35 bg-emeraldLive/[0.08] px-3 py-1.5 text-xs text-[#047857] hover:bg-emeraldLive hover:text-white"
                   >
                     {copiedKey === 'wechat' ? (
-                      <Check className="h-3.5 w-3.5" />
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     ) : (
-                      <MessageCircle className="h-3.5 w-3.5" />
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
                     <span className="font-mono">微信 {profile.wechat}</span>
                   </button>
@@ -255,12 +267,12 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleCopyField('phone', '电话', profile.phone)}
-                    className="tactile-btn border border-stoneBorder bg-canvas px-3 py-2 text-xs text-obsidian hover:border-obsidian/40"
+                    className="tactile-btn min-h-[36px] border border-stoneBorder bg-canvas px-3 py-1.5 text-xs text-obsidian hover:border-obsidian/40"
                   >
                     {copiedKey === 'phone' ? (
-                      <Check className="h-3.5 w-3.5 text-emeraldLive" />
+                      <Check className="h-3.5 w-3.5 text-emeraldLive" aria-hidden="true" />
                     ) : (
-                      <Phone className="h-3.5 w-3.5 text-obsidian/70" />
+                      <Phone className="h-3.5 w-3.5 text-obsidian/70" aria-hidden="true" />
                     )}
                     <span className="font-mono">{profile.phone}</span>
                   </button>
@@ -268,13 +280,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleCopyField('email', '邮箱', profile.email)}
-                    className="tactile-btn border border-stoneBorder bg-canvas px-3 py-2 text-xs text-obsidian/80 hover:border-obsidian/40 hover:text-obsidian"
+                    className="tactile-btn min-h-[36px] border border-stoneBorder bg-canvas px-3 py-1.5 text-xs text-obsidian/80 hover:border-obsidian/40 hover:text-obsidian"
                     title={profile.email}
                   >
                     {copiedKey === 'email' ? (
-                      <Check className="h-3.5 w-3.5 text-emeraldLive" />
+                      <Check className="h-3.5 w-3.5 text-emeraldLive" aria-hidden="true" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-obsidian/60" />
+                      <Copy className="h-3.5 w-3.5 text-obsidian/60" aria-hidden="true" />
                     )}
                     <span>{copiedKey === 'email' ? profile.copiedEmailCta : profile.copyEmailCta}</span>
                   </button>
